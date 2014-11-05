@@ -21,16 +21,16 @@ Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copia
 
 **Arquivos do pacote:**
 
-* **/etc/firefox/syspref.js.modif** - Arquivo modificado - Contêm vários bloqueios para o Firefox.
-* **/etc/firefox/syspref.js.orig** - Arquivo original.
-* **/etc/firefox/syspref.js.patch** - Patch gerado manualmente a partir do arquivo original e do modificado.
-* **/etc/skel/.mozilla/firefox/Crash Reports/crashreporter.ini** - Configuração padrão do Crash Reporter do Firefox.
-* **/etc/skel/.mozilla/firefox/profile.default/chrome/userChrome.css** - Configuração padrão da interface do Firefox.
-* **/usr/lib/firefox/chrome.manifest.modif** - Arquivo modificado - Contêm bloqueios para algumas páginas especiais do Firefox.
-* **/usr/lib/firefox/chrome.manifest.orig** - Arquivo original.
-* **/usr/lib/firefox/chrome.manifest.patch** - Patch gerado manualmente a partir do arquivo original e do modificado.
-* **/usr/lib/firefox/firefox.cfg** - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
-* **/usr/lib/firefox/firefox.cfg.tpl** - Arquivo modelo do *autoconfig* do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
+* */etc/firefox/syspref.js.modif* - Arquivo modificado - Contêm vários bloqueios para o Firefox.
+* */etc/firefox/syspref.js.orig* - Arquivo original.
+* */etc/firefox/syspref.js.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
+* */etc/skel/.mozilla/firefox/Crash Reports/crashreporter.ini* - Configuração padrão do Crash Reporter do Firefox.
+* */etc/skel/.mozilla/firefox/profile.default/chrome/userChrome.css* - Configuração padrão da interface do Firefox.
+* */usr/lib/firefox/chrome.manifest.modif* - Arquivo modificado - Contêm bloqueios para algumas páginas especiais do Firefox.
+* */usr/lib/firefox/chrome.manifest.orig* - Arquivo original.
+* */usr/lib/firefox/chrome.manifest.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
+* */usr/lib/firefox/firefox.cfg* - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
+* */usr/lib/firefox/firefox.cfg.tpl* - Arquivo modelo do *autoconfig* do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
 
 Pacote lxde-default-settings
 ----------------------------

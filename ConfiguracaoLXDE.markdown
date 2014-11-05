@@ -56,9 +56,7 @@ Configuração visual
 
 Pressupõe-se que um servidor X já esteja instalado e configurado (Xorg).
 
-```
-apt-get install lxde lubuntu-artwork lubuntu-icon-theme dmz-cursor-theme murrine-themes gtk2-engines gtk2-engines-pixbuf --no-install-recommends
-```
+`apt-get install lxde lubuntu-artwork lubuntu-icon-theme dmz-cursor-theme murrine-themes gtk2-engines gtk2-engines-pixbuf --no-install-recommends`
 
 **Descrição**
 
@@ -67,28 +65,29 @@ apt-get install lxde lubuntu-artwork lubuntu-icon-theme dmz-cursor-theme murrine
 * *lubuntu-icon-theme* - Tema de ícones do Lubuntu
 * *dmz-cursor-theme* - Tema de cursores do mouse
 * *murrine-themes* - Temas para GTK
-* *gtk2-engines* - Pacote necessário para alguns aplicativos, sem ele são gerados diversos _warnings_ no arquivo _$HOME/.xsession-errors_
+* *gtk2-engines* - Pacote necessário para alguns aplicativos, sem ele são gerados diversos *warnings* no arquivo *$HOME/.xsession-errors*
 * *gtk2-engines-pixbuf* - Mesma situação do pacote anterior.
 
-h2. Arquivos de configuração
 
-h3. /etc/gtk-2.0/gtkrc
+Arquivos de configuração
+------------------------
 
-Define o tema padrão para aplicativos GTK, neste caso o tema escolhido foi o _MurrinaAquaIsh_, que é bonito e tem um bom contraste das fontes com os painéis.
+### /etc/gtk-2.0/gtkrc
+
+Define o tema padrão para aplicativos *GTK*, neste caso o tema escolhido foi o *MurrinaAquaIsh*, que é bonito e tem um bom contraste das fontes com os painéis.
 
 Criar este arquivo com o seguinte conteúdo:
 
-<pre>
-include "/usr/share/themes/MurrinaAquaIsh/gtk-2.0/gtkrc"
-</pre>
+`include "/usr/share/themes/MurrinaAquaIsh/gtk-2.0/gtkrc"`
 
-Este arquivo é bastante simples, o tema poderia ser alterado apenas mudando o caminho para um dos temas disponíveis em _/usr/share/themes_, desde que ele seja compatível com o gtk-2.0, mas é possível também testar de uma forma mais prática, cada um dos temas instalados, utilizando o aplicativo *gtk-chtheme* (o pacote tem o mesmo nome), ele permite selecionar qualquer um dos temas instalado e testar na hora, o arquivo *gtkrc* gerado por ele é salvo em _$HOME/.gtkrc-2.0_, dessa forma pode-se escolher outro tema visualmente e identificar o caminho dele mais facilmente para fazer a alteração no */etc/gtk-2.0/gtkrc* .
+Este arquivo é bastante simples, o tema poderia ser alterado apenas mudando o caminho para um dos temas disponíveis em */usr/share/themes*, desde que ele seja compatível com o *gtk-2.0*, mas é possível também testar de uma forma mais prática cada um dos temas instalados, utilizando o aplicativo *gtk-chtheme* (o pacote tem o mesmo nome), ele permite selecionar qualquer um dos temas instalado e testar na hora, o arquivo *gtkrc* gerado por ele é salvo em *$HOME/.gtkrc-2.0*, dessa forma pode-se escolher outro tema visualmente e identificar o caminho dele mais facilmente para fazer a alteração no */etc/gtk-2.0/gtkrc*.
 
-h3. /etc/xdg/lxsession/LXDE/desktop.conf
 
-Configurações padrões do LXDE, baseadas nas configurações usadas pelo _Lubuntu_.
+### /etc/xdg/lxsession/LXDE/desktop.conf
 
-<pre>
+Configurações padrões do LXDE, baseadas nas configurações usadas pelo *Lubuntu*.
+
+```
 [Session]
 window_manager=openbox-lxde
 
@@ -114,31 +113,33 @@ LeftHanded=0
 [Keyboard]
 Delay=500
 Interval=30
-</pre>
+```
 
-h3. $HOME/.config/lxpanel/LXDE/config
 
-Este arquivo é gerado pelo _lxpanel_ quando ele é configurado através do painel acessível no menu do botão direito (_Configurações do painel_), aba _Avançado_, não é necessário alterar.
+### $HOME/.config/lxpanel/LXDE/config
 
-h3. $HOME/.config/lxpanel/LXDE/panels/panel
+Este arquivo é gerado pelo *lxpanel* quando ele é configurado através do painel acessível no menu do botão direito (*Configurações do painel*), aba *Avançado*, não é necessário alterar.
 
-Este arquivo também é gerado pelo _lxpanel_ através das outras opções da tela de configuração _Configurações do painel_. As principais configurações nele, são:
+### $HOME/.config/lxpanel/LXDE/panels/panel
 
-* A imagem de fundo da barra, parâmetro _backgroundfile_, deve apontar para */usr/share/lxpanel/images/lubuntu-background.png* (aba _Aparência_).
-* A _Cor personalizada_ deve ser desativada (aba _Aparência_).
-* Remover os plugins: _Paginador da área de trabalho_, _Monitor de uso da CPU_, e os _Espaçadores_ que estiverem sobrando (aba _Miniaplicativos do Painel_).
-* Remover do plugin _Barra de lançamento de aplicativos_ o _ScreenLock_, deixar apenas o _Shutdown_.
-* O relógio digital deve ser configurado com o seguinte _Formato da dica_: *%c*
+Este arquivo também é gerado pelo *lxpanel* através das outras opções da tela de configuração *Configurações do painel*. As principais configurações nele, são:
 
-h3. $HOME/.config/openbox/lxde-rc.xml
+* A imagem de fundo da barra, parâmetro *backgroundfile*, deve apontar para */usr/share/lxpanel/images/lubuntu-background.png* (aba *Aparência*).
+* A *Cor personalizada* deve ser desativada (aba *Aparência*).
+* Remover os plugins: *Paginador da área de trabalho*, *Monitor de uso da CPU*, e os *Espaçadores* que estiverem sobrando (aba *Miniaplicativos do Painel*).
+* Remover do plugin *Barra de lançamento de aplicativos* o *ScreenLock*, deixar apenas o *Shutdown*.
+* O relógio digital deve ser configurado com o seguinte *Formato da dica*: `%c`
 
-Este arquivo pode ser gerado pelo configurador _obconf_, que é o configurador visual do OpenBox. As principais configurações a serem alteradas neste configurador são:
 
-* O tema padrão (aba _Tema_), tema recomendado: _Natura_.
-* A duração do clique duplo (aba _Mouse_), um valor entre 300 e 400 ms é o ideial, o padrão é 200 ms.
-* O número de áreas de trabalho deve ser reduzido para apenas 1 e a notificação desativada (aba _Áreas de trabalho_).
+### $HOME/.config/openbox/lxde-rc.xml
 
-Neste arquivo é possível desativar o menu contextual que aparece ao clicar com o botão direito na área de trabalho e sobre a barra de título das janelas, para isso é necessário remover a _action_ associada ao botão direito (_Right_), conforme descrito abaixo. Nele também é possível modificar e remover atalhos de teclado.
+Este arquivo pode ser gerado pelo configurador *obconf*, que é o configurador visual do *OpenBox*. As principais configurações a serem alteradas neste configurador são:
+
+* O tema padrão (aba *Tema*), tema recomendado: *Natura*.
+* A duração do clique duplo (aba *Mouse*), um valor entre 300 e 400 ms é o ideal, o padrão é 200 ms.
+* O número de áreas de trabalho deve ser reduzido para apenas 1 e a notificação desativada (aba *Áreas de trabalho*).
+
+Neste arquivo é possível desativar o menu contextual que aparece ao clicar com o botão direito na área de trabalho e sobre a barra de título das janelas, para isso é necessário remover a *action* associada ao botão direito (*Right*), conforme descrito abaixo. Nele também é possível modificar e remover atalhos de teclado.
 
 h4. Desativar menu contextual da barra de título
 

@@ -86,82 +86,77 @@ Este pacote instala o suporte a multiterminal, que é descrito na página [Supor
 Pacote moodle-provas
 --------------------
 
-Este pacote instala os principais scripts de inicialização e configuração do sistema de provas, maiores detalhes na página [[LiveCDProvas|Inicialização do LiveCD de provas]].
+Este pacote instala os principais scripts de inicialização e configuração do sistema de provas, maiores detalhes na página [Inicialização do LiveCD de provas](LiveCDProvas).
 
-*Arquivos do pacote:*
+**Arquivos do pacote:**
 
-*/etc/cron.d/moodle-provas* - Habilita o script _/opt/provas/cron_script.sh_ a rodar periodicamente.
-*/etc/init.d/casper.modif.bootremoto* - Arquivo modificado - Script de inicialização do Casper sem a mensagem de ejetar CD.
-*/etc/init.d/casper.modif.cd* - Arquivo modificado - Script de inicialização do Casper com a mensagem de ejetar CD traduzida.
-*/etc/init.d/casper.orig* - Arquivo original.
-*/etc/init.d/casper.patch.bootremoto* - Patch gerado manualmente a partir do arquivo original e do modificado (ele é aplicado pelo script _/opt/provas/init_script.sh_).
-*/etc/init.d/casper.patch.cd* - Patch gerado manualmente a partir do arquivo original e do modificado (ele é aplicado pelo script _/opt/provas/init_script.sh_).
-*/etc/init.d/iptables-persistent* - Script de inicialização que carrega as regras do firewall do diretório _/etc/iptables/_.
-*/etc/init.d/moodle-provas* - Script de inicialização que dispara o script _/opt/provas/init_script.sh_.
-*/etc/iptables/rules.v4* - Regras padrão do firewall para IPv4, outras regras são adicionadas dinamicamente pelo script _/opt/provas/start_user_apps.sh_.
-*/etc/iptables/rules.v6* - Regras padrão do firewall para IPv6.
-*/etc/pam.d/common-session.modif* - Arquivo modificado - Configuração do PAM.D, habilita os namespaces (um /tmp para cada usuário).
-*/etc/pam.d/common-session.orig* - Arquivo original.
-*/etc/pam.d/common-session.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/etc/polkit-1/localauthority/50-local.d/org.freedesktop.NetworkManager.pkla* - Permite que usuários comuns alterem a configuração da rede.
-*/etc/rc.local.modif* - Arquivo modificado - Últime script de inicialização executado, chama o /opt/provas/start_X.sh.
-*/etc/rc.local.orig* - Arquivo original.
-*/etc/rc.local.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/etc/rsyslog.d/21-firewall.conf* - Arquivo de configuração que redireciona a gravação do log do firewall para outros arquivos ao invés do /var/log/syslog.
-*/etc/security/namespace.d/moodle-provas.conf* - Define as configurações do namespaces habilitados no PAM.D.
-*/etc/sysctl.d/10-moodle-provas.conf* - Desativa a tecla SysRq.
-*/etc/X11/Xwrapper.config.modif* - Arquivo modificado - Permite que usuários comuns iniciem o Xorg.
-*/etc/X11/Xwrapper.config.orig* - Arquivo original.
-*/etc/X11/Xwrapper.config.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/opt/provas/cron_script.sh* - Script que envia alguns cabeçalhos HTTP com dados do computador local para o servidor do Moodle Provas.
-*/opt/provas/get_supported_seats.py* - Script Python que retorna o número de seats (terminais) suportados pelo computador.
-*/opt/provas/includes/functions.sh* - Diversas funções utilizadas pelos shell scripts.
-*/opt/provas/init_script.sh* - Script disparado pelo _/etc/init.d/moodle-provas_ na inicialização do sistema.
-*/opt/provas/send_logs.sh* - Script que coleta, comprime e envia a um servidor remoto, arquivos do sistema para diagnóstico.
-*/opt/provas/start_user_apps.sh* - Script disparado em _background_ pelo _/opt/provas/init_script.sh_.
-*/opt/provas/start_X.sh* - Script disparado pelo _/etc/rc.local_.
-*/usr/share/initramfs-tools/scripts/casper-bottom/12fstab.modif* - Arquivo modificado - Adiciona opções de montagem para o /tmp e /home.
-*/usr/share/initramfs-tools/scripts/casper-bottom/12fstab.orig* - Arquivo original.
-*/usr/share/initramfs-tools/scripts/casper-bottom/12fstab.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/usr/share/pam-configs/startx-fix* - Pequena correção para o PAM.D (sem ela as permissões do usuário para editar as configurações de rede não funcionam).
-*/usr/share/X11/xorg.conf.d/60-moodle-provas.conf* - Arquivo de configuração que desativa as teclas de atalho globais do Xorg (Ctrl+Alt+F1 e cia).
-
-h2. Pacote moodle-provas-config
-
-Este pacote instala o arquivo de configuração com os dados específicos da UFSC (_/opt/provas/moodle_provas.conf_), papel de parede, imagem do banner de desligar e atalhos para alguns programas na área de trabalho.
-
-*Dependências principais*: Não tem dependências para a instalação.
-
-*Arquivos do pacote:*
-
-*/etc/skel/Desktop/firefox.desktop* - Atalho para o navegador Mozilla Firefox.
-*/etc/skel/Desktop/leafpad.desktop* - Atalho para o editor de textos simples Leafpad.
-*/etc/skel/Desktop/libreoffice-calc.desktop* - Atalho para a planilha do LibreOffice.
-*/etc/skel/Desktop/libreoffice-math.desktop* - Atalho para o editor de equações do LibreOffice.
-*/etc/skel/Desktop/libreoffice-writer.desktop* - Atalho para o editor de textos do LibreOffice.
-*/etc/skel/Desktop/nm-connection-editor.desktop* - Atalho para o editor de conexões de rede.
-*/etc/skel/Desktop/pavucontrol.desktop* - Atalho para o controle do volume de som.
-*/opt/provas/images/logout-banner.png* - Imagem exibida ao clicar em Logout/Desligar.
-*/opt/provas/images/wallpaper.png* - Papel de parede da área de trabalho.
-*/opt/provas/moodle_provas.conf* - Arquivo de configuração interno do Moodle Provas.
-
-h2. Pacote network-diagnostic
-
-Este pacote instala o programa de diagnóstico da conexão de rede, descrito com mais detalhes na página [[NetworkDiagnostic|Programa de Diagnóstico da Conexão de Rede]].
-
-*Dependências principais*: TODO.
-
-*Arquivos do pacote:*
-
-*/etc/skel/Desktop/network-diagnostic.desktop* - Atalho para o programa, que é copiado para a área de trabalho de cada usuário novo criado no sistema.
-*/opt/provas/network-diagnostic/main.py* - Script principal do programa.
-*/opt/provas/network-diagnostic/network_diagnostic.py* - Classe de diagnóstico da rede.
+* */etc/cron.d/moodle-provas* - Habilita o script */opt/provas/cron_script.sh* a rodar periodicamente.
+* */etc/init.d/casper.modif.bootremoto* - Arquivo modificado - Script de inicialização do *Casper* sem a mensagem de ejetar CD.
+* */etc/init.d/casper.modif.cd* - Arquivo modificado - Script de inicialização do *Casper* com a mensagem de ejetar CD traduzida.
+* */etc/init.d/casper.orig* - Arquivo original.
+* */etc/init.d/casper.patch.bootremoto* - *Patch* gerado manualmente a partir do arquivo original e do modificado (ele é aplicado pelo script */opt/provas/init_script.sh*).
+* */etc/init.d/casper.patch.cd* - *Patch* gerado manualmente a partir do arquivo original e do modificado (ele é aplicado pelo script */opt/provas/init_script.sh*).
+* */etc/init.d/iptables-persistent* - Script de inicialização que carrega as regras do firewall do diretório */etc/iptables/*.
+* */etc/init.d/moodle-provas* - Script de inicialização que dispara o script */opt/provas/init_script.sh*.
+* */etc/iptables/rules.v4* - Regras padrão do firewall para IPv4, outras regras são adicionadas dinamicamente pelo script */opt/provas/start_user_apps.sh*.
+* */etc/iptables/rules.v6* - Regras padrão do firewall para IPv6.
+* */etc/pam.d/common-session.modif* - Arquivo modificado - Configuração do *pam.d*, habilita os *namespaces* (um */tmp* para cada usuário).
+* */etc/pam.d/common-session.orig* - Arquivo original.
+* */etc/pam.d/common-session.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */etc/polkit-1/localauthority/50-local.d/org.freedesktop.NetworkManager.pkla* - Permite que usuários comuns alterem a configuração da rede.
+* */etc/rc.local.modif* - Arquivo modificado - Últime script de inicialização executado, chama o */opt/provas/start_X.sh*.
+* */etc/rc.local.orig* - Arquivo original.
+* */etc/rc.local.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */etc/rsyslog.d/21-firewall.conf* - Arquivo de configuração que redireciona a gravação do log do firewall para outros arquivos ao invés do */var/log/syslog*.
+* */etc/security/namespace.d/moodle-provas.conf* - Define as configurações do namespaces habilitados no *pam.d*.
+* */etc/sysctl.d/10-moodle-provas.conf* - Desativa a tecla *SysRq*.
+* */etc/X11/Xwrapper.config.modif* - Arquivo modificado - Permite que usuários comuns iniciem o *Xorg*.
+* */etc/X11/Xwrapper.config.orig* - Arquivo original.
+* */etc/X11/Xwrapper.config.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */opt/provas/cron_script.sh* - Script que envia alguns cabeçalhos HTTP com dados do computador local para o servidor do Moodle Provas.
+* */opt/provas/get_supported_seats.py* - Script Python que retorna o número de seats (terminais) suportados pelo computador.
+* */opt/provas/includes/functions.sh* - Diversas funções utilizadas pelos shell scripts.
+* */opt/provas/init_script.sh* - Script disparado pelo */etc/init.d/moodle-provas* na inicialização do sistema.
+* */opt/provas/send_logs.sh* - Script que coleta, comprime e envia a um servidor remoto, arquivos do sistema para diagnóstico.
+* */opt/provas/start_user_apps.sh* - Script disparado em segundo plano pelo */opt/provas/init_script.sh*.
+* */opt/provas/start_X.sh* - Script disparado pelo */etc/rc.local*.
+* */usr/share/initramfs-tools/scripts/casper-bottom/12fstab.modif* - Arquivo modificado - Adiciona opções de montagem para o */tmp* e */home*.
+* */usr/share/initramfs-tools/scripts/casper-bottom/12fstab.orig* - Arquivo original.
+* */usr/share/initramfs-tools/scripts/casper-bottom/12fstab.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */usr/share/pam-configs/startx-fix* - Pequena correção para o *pam.d* (sem ela as permissões do usuário para editar as configurações de rede não funcionam).
+* */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* - Arquivo de configuração que desativa as teclas de atalho globais do Xorg (*Ctrl+Alt+F1* e cia).
 
 
-Pacote java da oracle:
+Pacote moodle-provas-config
+---------------------------
 
-http://www.markhneedham.com/blog/2013/04/18/puppet-installing-oracle-java-oracle-license-v1-1-license-could-not-be-presented/
-http://www.duinsoft.nl/packages.php?t=en#hand
-http://www.nextstep4it.com/categories/unix-command/wget/
-https://help.ubuntu.com/community/Java#Browser_plugin
-https://help.ubuntu.com/community/Java
+Este pacote instala o arquivo de configuração com os dados específicos da UFSC (*/opt/provas/moodle_provas.conf*), papel de parede, imagem do banner de desligar e atalhos para alguns programas na área de trabalho.
+
+**Dependências principais**: Não tem dependências para a instalação.
+
+**Arquivos do pacote:**
+
+* */etc/skel/Desktop/firefox.desktop* - Atalho para o navegador Mozilla Firefox.
+* */etc/skel/Desktop/leafpad.desktop* - Atalho para o editor de textos simples Leafpad.
+* */etc/skel/Desktop/libreoffice-calc.desktop* - Atalho para a planilha do LibreOffice.
+* */etc/skel/Desktop/libreoffice-math.desktop* - Atalho para o editor de equações do LibreOffice.
+* */etc/skel/Desktop/libreoffice-writer.desktop* - Atalho para o editor de textos do LibreOffice.
+* */etc/skel/Desktop/nm-connection-editor.desktop* - Atalho para o editor de conexões de rede.
+* */etc/skel/Desktop/pavucontrol.desktop* - Atalho para o controle do volume de som.
+* */opt/provas/images/logout-banner.png* - Imagem exibida ao clicar em *Logout/Desligar*.
+* */opt/provas/images/wallpaper.png* - Papel de parede da área de trabalho.
+* */opt/provas/moodle_provas.conf* - Arquivo de configuração interno do Moodle Provas.
+
+
+Pacote network-diagnostic
+-------------------------
+
+Este pacote instala o programa de diagnóstico da conexão de rede, descrito com mais detalhes na página [Programa de Diagnóstico da Conexão de Rede](NetworkDiagnostic).
+
+**Dependências principais**: TODO.
+
+**Arquivos do pacote:**
+
+* */etc/skel/Desktop/network-diagnostic.desktop* - Atalho para o programa, que é copiado para a área de trabalho de cada usuário novo criado no sistema.
+* */opt/provas/network-diagnostic/main.py* - Script principal do programa.
+* */opt/provas/network-diagnostic/network_diagnostic.py* - Classe de diagnóstico da rede.

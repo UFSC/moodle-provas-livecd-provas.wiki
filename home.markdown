@@ -2,7 +2,7 @@ LiveCD do Moodle Provas
 =======================
 
 
-[Geração automatizada de uma nova ISO do LiveCD](https://redmine.setic.ufsc.br/projects/provasonline/wiki/GeracaoAutomatizadaLiveCD)
+[Geração automatizada de uma nova ISO do LiveCD](GeracaoAutomatizadaDoLiveCD)
 
 [Descrição dos pacotes Debian](https://redmine.setic.ufsc.br/projects/provasonline/wiki/PacotesDebian)
 

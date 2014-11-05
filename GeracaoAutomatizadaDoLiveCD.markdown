@@ -8,7 +8,7 @@ Requisitos
 
 Para a utilização deste sistema, é necessário atender aos seguintes requisitos:
 
-* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo [config/livecd_provas.conf](https://gitlab.setic.ufsc.br/provas-online/livecd-provas/blob/master/config/livecd_provas.conf)
+* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo [config/livecd_provas.conf](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/blob/master/config/livecd_provas.conf)
 * O utilitário _sudo_ deve estar instalado e seu usuário deve estar autorizado a utilizá-lo.
 * O utilitário _make_ deve estar instalado.
 
@@ -119,9 +119,7 @@ A primeira vez que o comando for executado em um emulador de terminal e o menu a
 
 Por exemplo:
 
-<pre>
-* Sistema homologado detectado: 'Ubuntu' versão '12.04'
-</pre>
+`* Sistema homologado detectado: 'Ubuntu' versão '12.04'`
 
 
 ### Arquitetura do Hardware

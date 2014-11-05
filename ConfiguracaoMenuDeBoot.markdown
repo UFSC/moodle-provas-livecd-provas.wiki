@@ -88,28 +88,30 @@ Alguns parâmetros e mensagens de texto são definidos através de variáveis qu
 
 ### pt_BR.hlp.utf-8
 
-Este é o arquivo de ajuda acessível através da tecla _F1_ no menu de boot. O nome deste arquivo, a tecla de acesso e a cor de fundo da tela, são definidos no arquivo _isolinux.cfg_ através da diretiva _F1 pt_BR.hlp #80303030_.
+Este é o arquivo de ajuda acessível através da tecla *F1* no menu de inicialização. O nome deste arquivo, a tecla de acesso e a cor de fundo da tela, são definidos no arquivo *isolinux.cfg* através da diretiva `F1 pt_BR.hlp #80303030`.
 
-O formato deste arquivo é especial, ele possui caracteres especiais e não imprimíveis que são usados para formatar o texto exibido pelo _ISOLINUX_, estas formatações permitem alterar a cor do texto e do fundo dele.
+Este arquivo possui caracteres especiais e não imprimíveis que são utilizados para formatar o texto exibido pelo *ISOLINUX*, estas formatações permitem alterar a cor do texto e do fundo dele.
 
 Detalhes sobre os caracteres especiais de formatação podem ser consultados nos seguintes sites:
 
-http://avmlinux.blogspot.com.br/2010/03/guia-de-referencia-do-isolinux-parte-2.html (seção _DISPLAY filename_)
-http://www.syslinux.org/wiki/index.php/SYSLINUX#What_is_the_DISPLAY_File_Format.3F
+* http://avmlinux.blogspot.com.br/2010/03/guia-de-referencia-do-isolinux-parte-2.html (seção _DISPLAY filename_)
+* http://www.syslinux.org/wiki/index.php/SYSLINUX#What_is_the_DISPLAY_File_Format.3F
 
-h3. splash.png
 
-Esta é a imagem utilizada como fundo do menu de boot, ela deve ter resolução 640x480. Recomenda-se que ela seja uma imagem pequena e sem muitos efeitos do tipo gradiente, pois em alguns computadores o menu de boot pode ficar lento para exibir as mudanças.
+### splash.png
 
-O nome do arquivo de imagem é definido no arquivo *stdmenu.cfg* pela diretiva _menu background splash.png_.
+Esta é a imagem utilizada como fundo do menu de boot, ela deve ter resolução de 640x480 *pixels*. Recomenda-se que ela seja uma imagem pequena e sem muitos efeitos do tipo gradiente, pois em alguns computadores o menu de inicialização pode ficar lento.
 
-h3. stdmenu.cfg
+O nome do arquivo de imagem é definido no arquivo *stdmenu.cfg* pela diretiva `menu background splash.png`.
 
-Este arquivo define a aparência e comportamento do menu de boot, ele é incluído pela diretiva _include_ no arquivo *menu.cfg*, abaixo são descritas algumas das diretivas usadas.
 
-_menu background splash.png_ - Define o nome da imagem de fundo do menu.
-_font font16.psf_ - Define o nome do arquivo de fonte usada no menu.
-_allowoptions 0_ - Desativa a edição dos parâmetros do kernel quando o valor é _0_ (zero).
-_prompt 0_ - Exibe o prompt _boot:_ somente se a tecla _Alt_ ou _Shift_ estiver pressionada quando o valor é _0_ (zero).
-_noescape 1_ - Ignora as teclas de escape _Shift/Alt/Caps Lock/Scroll_. Deve ser utilizada com a diretiva _PROMPT 0_ para forçar a opção de boot padrão.
-_menu color <element> <ansi> <foreground> <background> <shadow> - Define a formatação das mensagens.
+### stdmenu.cfg
+
+Este arquivo define a aparência e comportamento do menu de inicialização, ele é incluído pela diretiva `include` no arquivo *menu.cfg*, abaixo são descritas algumas das diretivas usadas.
+
+* `menu background splash.png` - Define o nome da imagem de fundo do menu.
+* `font font16.psf` - Define o nome do arquivo de fonte usada no menu.
+* `allowoptions 0` - Desativa a edição dos parâmetros do kernel quando o valor é `0` (zero).
+* `prompt 0` - Exibe o prompt `boot:` somente se a tecla `Alt` ou `Shift` estiver pressionada quando o valor é `0`_ (zero).
+* `noescape 1` - Ignora as teclas de escape *Shift/Alt/Caps Lock/Scroll*. Deve ser utilizada com a diretiva `prompt 0` para forçar a opção de boot padrão.
+* `menu color <element> <ansi> <foreground> <background> <shadow>` - Define a formatação das mensagens.

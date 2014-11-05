@@ -65,20 +65,22 @@ F1 pt_BR.hlp #80303030
 
 Este arquivo é utilizado para gerar o *menu.cfg* que fará parte da ISO, ele contêm todas as opções selecionáveis que são exibidas no menu de boot, algumas opções estão comentadas e somente são ativadas durante a geração do LiveCD pela função `update_bootmenu()`, são elas:
 
-**MULTITERMINAL:** Só é ativada se a variável `enable_multiseat` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+* **MULTITERMINAL:** Só é ativada se a variável `enable_multiseat` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
 
-**SEND_LOGS:** Só é ativada se a variável `enable_send_logs` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+* **SEND_LOGS:** Só é ativada se a variável `enable_send_logs` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
 
-**MEMTEST:** Só é ativada se a variável `enable_memtest` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+* **MEMTEST:** Só é ativada se a variável `enable_memtest` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
 
 
 Alguns parâmetros e mensagens de texto são definidos através de variáveis que estão definidas no arquivo de configuração global *config/livecd_provas.conf*:
 
 **Variável no menu.cfg**  |  **Variável no livecd_provas.conf**  |  **Descrição**
 
-`%MSG_TIMEOUT%` - `msg_timeout` - Mensagem exibida quando o menu aparece, com um contador de segundos regressivo.
-`%MSG_BOTTOM%` - `msg_bottom` - Mensagem exibida no rodapé da tela onde aparece o menu.
-`%PROVAS_VERSION%` - `provas_version` - Versão do LiveCD de provas.
+* `%MSG_TIMEOUT%` - `msg_timeout` - Mensagem exibida quando o menu aparece, com um contador de segundos regressivo.
+
+* `%MSG_BOTTOM%` - `msg_bottom` - Mensagem exibida no rodapé da tela onde aparece o menu.
+
+* `%PROVAS_VERSION%` - `provas_version` - Versão do LiveCD de provas.
 
 
 **OBS:** O arquivo menu.cfg.utf-8 está codificado em _utf-8_, mas para que os caracteres acentuados funcionem corretamente no menu de boot, o arquivo deve ser convertido para _iso-8859-1_, que é o _charset_ da fonte utilizada no menu, isto é feito pelos scripts de geração da ISO.

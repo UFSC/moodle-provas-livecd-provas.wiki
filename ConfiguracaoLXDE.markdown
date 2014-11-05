@@ -141,21 +141,22 @@ Este arquivo pode ser gerado pelo configurador *obconf*, que é o configurador v
 
 Neste arquivo é possível desativar o menu contextual que aparece ao clicar com o botão direito na área de trabalho e sobre a barra de título das janelas, para isso é necessário remover a *action* associada ao botão direito (*Right*), conforme descrito abaixo. Nele também é possível modificar e remover atalhos de teclado.
 
-h4. Desativar menu contextual da barra de título
+#### Desativar menu contextual da barra de título
 
-Dentro do contexto _<context name="Titlebar">_, procurar _<mousebind button="Right" action="Press">_ e remover toda tag _<action name="ShowMenu"> * </action>_.
+Dentro do contexto `<context name="Titlebar">`, procurar `<mousebind button="Right" action="Press">` e remover toda tag `<action name="ShowMenu"> * </action>`.
 
-h4. Desativar menu contextual da área de trabalho
 
-Dentro do contexto _<context name="Root">_, procurar _<mousebind button="Right" action="Press">_ e remover toda tag _<action name="ShowMenu"> * </action>_.
+#### Desativar menu contextual da área de trabalho
 
-Para essa opção funcionar completamente, o menu do gerenciador de janelas (OpenBox) deve estar ativado, essa opção é configurada nas _Preferências da área de trabalho_, aba _Avançado_ e marcando a opção _Mostrar o menu do gerenciador de janelas quando a área de trabalho for clicada_. Essa opção é controlada pelo parâmetro _show_wm_menu_ do arquivo de configuração do _PCManFM_ , arquivo *$HOME/.config/pcmanfm/LXDE/pcmanfm.conf*, que é descrito abaixo.
+Dentro do contexto `<context name="Root">`, procurar `<mousebind button="Right" action="Press">` e remover toda tag `<action name="ShowMenu"> * </action>`.
 
-h4. Modificando os atalhos de teclado
+Para essa opção funcionar completamente, o menu do gerenciador de janelas (*OpenBox*) deve estar ativado, essa opção é configurada nas *Preferências da área de trabalho*, aba *Avançado* e marcando a opção *Mostrar o menu do gerenciador de janelas quando a área de trabalho for clicada*. Essa opção é controlada pelo parâmetro `show_wm_menu` do arquivo de configuração do *PCManFM* , arquivo *$HOME/.config/pcmanfm/LXDE/pcmanfm.conf*, que é descrito abaixo.
 
-No CD de provas não faz sentido ter alguns atalhos padrões do LXDE ativados, como a tecla de _printscreen_ e atalhos para alternar as áreas de trabalho, portanto toda a seção _<keyboard> </keyboard>_ pode ser substituída pela seguinte, que ativa somente os atalhos essenciais:
+#### Modificando os atalhos de teclado
 
-<pre>
+No CD de provas não faz sentido ter alguns atalhos padrões do LXDE ativados, como a tecla de *printscreen* e atalhos para alternar as áreas de trabalho, portanto toda a seção `<keyboard> </keyboard>` pode ser substituída pela seguinte, que ativa somente os atalhos essenciais:
+
+```
 <code class="xml">
   <keyboard>
     <chainQuitKey>C-g</chainQuitKey>
@@ -205,9 +206,9 @@ No CD de provas não faz sentido ter alguns atalhos padrões do LXDE ativados, c
     </keybind> 
   </keyboard>
 </code>
-</pre>
+```
 
-h3. $HOME/.config/pcmanfm/LXDE/pcmanfm.conf
+### $HOME/.config/pcmanfm/LXDE/pcmanfm.conf
 
 Neste arquivo são configuradas as opções do gerenciador de arquivos e também o *papel de parede da área de trabalho*, através do parâmetro _wallpaper_, abaixo outras configurações necessárias:
 

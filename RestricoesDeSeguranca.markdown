@@ -1,4 +1,4 @@
-Restrições de Seguranca do LiveCD
+Restrições de Segurança do LiveCD
 =================================
 
 Firewall IPv4 e IPv6
@@ -44,7 +44,7 @@ A tecla *SysRq* é desativada pelo *sysctl* através do arquivo */etc/sysctl.d/1
 
 Esta combinação de teclas permite alternar do ambiente gráfico para os consoles em modo texto, *Fn* é uma das teclas de funções, que geralmente vão de *F1* até *F12*.
 
-Ela é desativada pela diretiva *Option DontVTSwitch "true"* no arquivo de configuração */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* instalado pelo pacote *moodle-provas*.
+Ela é desativada pela diretiva `Option DontVTSwitch "true"` no arquivo de configuração */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* instalado pelo pacote *moodle-provas*.
 
 **OBS:** No modo multiterminal essa opção foi adicionada ao arquivo */opt/provas/multiseat/templates/xorg-seat#.conf.tpl*, que é utilizado para gerar os arquivos de configuração do *Xorg* de cada *seat*. Neste modo, o arquivo */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* é desativado para evitar conflito nas configurações.
 
@@ -53,7 +53,7 @@ Ela é desativada pela diretiva *Option DontVTSwitch "true"* no arquivo de confi
 
 Esta combinação de teclas permite ao usuário encerrar o *Xorg*, nas versões atuais do *Xorg* por padrão ela já é desativada, mas por precaução ela é desativada explicitamente nas configurações do LiveCD.
 
-Ela é desativada pela diretiva *Option "DontZap" "true"* no arquivo de configuração */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* instalado pelo pacote *moodle-provas*.
+Ela é desativada pela diretiva `Option "DontZap" "true"` no arquivo de configuração */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* instalado pelo pacote *moodle-provas*.
 
 **OBS:** No modo multiterminal essa opção foi adicionada ao arquivo */opt/provas/multiseat/templates/xorg-seat#.conf.tpl*, que é utilizado para gerar os arquivos de configuração do Xorg de cada *seat*. Neste modo, o arquivo */usr/share/X11/xorg.conf.d/60-moodle-provas.conf* é desativado para evitar conflito nas configurações.
 
@@ -71,7 +71,7 @@ Bloqueio de arquivos contra alteração
 
 Não é viável deixar o *HOME* do usuário em modo somente leitura, pois alguns processos e os scripts de inicialização da sessão precisam gravar arquivos lá, e também não é eficaz apenas mudar o *proprietário* e o *grupo proprietário de um arquivo*, pois o usuário pode sobrescrever esses dados, já que o proprietário do *HOME* é ele próprio.
 
-A única forma encontrada de proteger um diretório e seu conteúdo contra alterações no LiveCD foi montando o diretório em modo somente leitura, isso é possível utilizando o parâmetro *--bind* do comando *mount* e em seguida utilizando a opção *remount,ro*, estas ações são executadas pelo script */opt/provas/start_user_apps.sh*, instalado pelo pacote *moodle-provas*.
+A única forma encontrada de proteger um diretório e seu conteúdo contra alterações no LiveCD foi montando o diretório em modo somente leitura, isso é possível utilizando o parâmetro `--bind` do comando `mount` e em seguida utilizando a opção `remount,ro`, estas ações são executadas pelo script */opt/provas/start_user_apps.sh*, instalado pelo pacote *moodle-provas*.
 
 Este recurso é utilizado apenas para proteger o arquivo de configuração da interface do navegador Firefox, arquivo *userChrome.css*.
 
@@ -85,8 +85,9 @@ Esta funcionalidade é ativada da seguinte forma (tudo isso é instalado e execu
 
 1. Adicionar a seguinte linha ao arquivo */etc/pam.d/common-session*, após a linha `session optional  pam_umask.so`.
 
-`session required  pam_namespace.so`
-
+```
+session required  pam_namespace.so
+```
 
 2. Criar o arquivo */etc/security/namespace.d/moodle-provas.conf* com o seguinte conteúdo:
 
@@ -99,7 +100,7 @@ Esta funcionalidade é ativada da seguinte forma (tudo isso é instalado e execu
 **OBS:** Os usuários listados na última coluna, são os usuários para os quais este recurso não será ativado ao iniciar uma sessão.
 
 
-3. Criar os diretórios listados na segunda coluna do arquivo criado no passo *2* com a permissão *000*.
+3. Criar os diretórios listados na segunda coluna do arquivo criado no passo *2* com a permissão `000`.
 
 ```
 mkdir -pm 000 /tmp/tmp-users/
@@ -111,9 +112,9 @@ mkdir -pm 000 /dev/shm/tmp-users/
 Remover a permissão de execução dos diretórios /home e /tmp
 -----------------------------------------------------------
 
-Remover a permissão de um diretório é possível se ele for montado como uma partição, adicionando o parâmetro *noexec* para o comando *mount*. Esta restrição é necessária no */home* e */tmp*, pois como existem comandos que foram bloqueados apenas removendo a permissão de execução, os usuários poderiam copiar o executável e adicionar a permissão de execução com o comando *chmod*, montando as partições com a opção *noexec* isso não será possível.
+Remover a permissão de um diretório é possível se ele for montado como uma partição, adicionando o parâmetro `noexec` para o comando `mount`. Esta restrição é necessária no */home* e */tmp*, pois como existem comandos que foram bloqueados apenas removendo a permissão de execução, os usuários poderiam copiar o executável e adicionar a permissão de execução com o comando *chmod*, montando as partições com a opção `noexec` isso não será possível.
 
-Adicionalmente pode-se bloquear binários com bit *suid* (opção *nosuid*) e bloquear dispositivos especiais (opção *nodev*).
+Adicionalmente pode-se bloquear binários com bit *suid* (opção `nosuid`) e bloquear dispositivos especiais (opção `nodev`).
 
 Esta restrição é aplicada pelo pacote *moodle-provas*, através de um *patch* para o script do *Casper* responsável por gerar o arquivo */etc/fstab* no boot, o *patch* altera o arquivo */usr/share/initramfs-tools/scripts/casper-bottom/12fstab*, adicionando os parâmetros restritivos ao */tmp* e adicionando a linha do */home* com os mesmos parâmetros, ficando desta forma:
 
@@ -123,7 +124,7 @@ tmpfs /home tmpfs nosuid,nodev,noexec 0 0
 ```
 
 
-**OBS:** A opção *noexec* inibe a execução de arquivos somente na partição especificada, scripts que são executados com arquivos binários de outras partições que não possuem o parâmetro *noexec*, funcionarão, por exemplo um shell script chamado *meu-script.sh* gravado no *HOME* do usuário iniciado desta forma: `$ bash meu-script.sh` , será executado sem problemas.
+**OBS:** A opção `noexec` inibe a execução de arquivos somente na partição especificada, scripts que são executados com arquivos binários de outras partições que não possuem o parâmetro `noexec`, funcionarão, por exemplo um shell script chamado *meu-script.sh* gravado no *HOME* do usuário iniciado desta forma: `$ bash meu-script.sh` , será executado sem problemas.
 
 
 Referências

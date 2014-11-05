@@ -1,6 +1,10 @@
 Configuração do Xorg em um Multiterminal com 2 placas de vídeo independentes
 ============================================================================
 
+
+**ATENÇÃO: ESTA PÁGINA ESTÁ DESATUALIZADA E SERÁ REVISADA EM BREVE.**
+
+
 Especificação do Hardware usado nos testes
 ------------------------------------------
 

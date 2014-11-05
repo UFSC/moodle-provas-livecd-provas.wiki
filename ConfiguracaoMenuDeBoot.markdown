@@ -33,19 +33,20 @@ Arquivos
 * *isolinux.cfg* : Arquivo de configuração principal do ISOLINUX.
 * *menu.cfg.send_logs.utf-8* : Arquivo de configuração do MENU com a opção de enviar logs.
 * *menu.cfg.utf-8* : Arquivo de configuração do MENU com as opções normais.
-* *pt_BR.hlp.utf-8* : Arquivo de ajuda que é exibido ao pressionar a tecla F1.
+* *pt_BR.hlp.utf-8* : Arquivo de ajuda que é exibido ao pressionar a tecla *F1*.
 * *splash.png* : Imagem exibida como plano de fundo do MENU.
 * *stdmenu.cfg* : Arquivo de configuração que contêm as opções de formatação visual.
 
-h3. isolinux.cfg
 
-Este é o arquivo de configuração principal do ISOLINUX, ele é o primeiro arquivo lido e os demais são incluídos através da diretiva _include_, essa inclusão pode ocorrer em cascata.
+### isolinux.cfg
+
+Este é o arquivo de configuração principal do *ISOLINUX*, ele é o primeiro arquivo lido e os demais são incluídos através da diretiva `include`, esta inclusão pode ocorrer em cascata.
 
 Ele é um arquivo pequeno, pois a maior partes das configurações estão nos arquivos *menu.cfg* e *stdmenu.cfg*.
 
-O que vale destacar aqui é a diretiva @timeout %TIMEOUT%@, o parâmetro @%TIMEOUT%@ é uma variável modificada por um dos scripts de geração da ISO, o valor dela deve ser um inteiro e ela é definida pela variável _boot_timeout_ no arquivo _livecd_provas.conf_.
+O que vale destacar aqui é a diretiva `timeout %TIMEOUT%`, o parâmetro `%TIMEOUT%` é uma variável modificada por um dos scripts de geração da ISO, o valor dela deve ser um inteiro e ela é definida pela variável `boot_timeout` no arquivo *config/livecd_provas.conf*.
 
-<pre>
+```
 # Tipo de menu padrão, vesamenu é o menu gráfico
 ui vesamenu
 
@@ -57,26 +58,33 @@ timeout %TIMEOUT%
 
 # Tecla | Arquivo | Cor do fundo
 F1 pt_BR.hlp #80303030
-</pre>
-
-h3. menu.cfg.utf-8 e menu.cfg.send_logs.utf-8
-
-Estes arquivos são utilizados para gerar o _menu.cfg_ que fará parte da ISO, a diferença entre eles é que o arquivo _menu.cfg.send_logs.utf-8_ possui opções para enviar arquivos de log para diagnóstico, ele será utilizado somente se a variável _enable_send_logs_ estiver definida com o valor _yes_ no arquivo _livecd_provas.conf_.
-
-O arquivo *menu.cfg* contêm todas as opções que são exibidas no menu de boot.
-
-Em ambos os arquivos as seguintes variáveis são substituídas pelos valores definidos no arquivo de configuração _livecd_provas.conf_:
-
-*Variável no menu.cfg*  |  *Variável no livecd_provas.conf*  |  *Descrição*
-
-@%MSG_TIMEOUT%@ - _msg_timeout_ - Mensagem exibida quando o menu aparece, com um contador de segundos regressivo.
-@%MSG_BOTTOM%@ - _msg_bottom_ - Mensagem exibida no rodapé da tela onde aparece o menu.
-@%PROVAS_VERSION%@ - _provas_version_ - Versão do LiveCD de provas.
+```
 
 
-*OBS:* Estes arquivos estão codificados em _utf-8_, mas para que os caracteres acentuados funcionem corretamente no menu de boot, o arquivo deve ser convertido para _iso-8859-1_, que é o _charset_ da fonte utilizada no menu, isto é feito pelos scripts de geração da ISO.
+### menu.cfg.utf-8
 
-h3. pt_BR.hlp.utf-8
+Este arquivo é utilizado para gerar o *menu.cfg* que fará parte da ISO, ele contêm todas as opções selecionáveis que são exibidas no menu de boot, algumas opções estão comentadas e somente são ativadas durante a geração do LiveCD pela função `update_bootmenu()`, são elas:
+
+**MULTITERMINAL:** Só é ativada se a variável `enable_multiseat` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+
+**SEND_LOGS:** Só é ativada se a variável `enable_send_logs` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+
+**MEMTEST:** Só é ativada se a variável `enable_memtest` estiver com o valor `yes` no arquivo *config/livecd_provas.conf*.
+
+
+Alguns parâmetros e mensagens de texto são definidos através de variáveis que estão definidas no arquivo de configuração global *config/livecd_provas.conf*:
+
+**Variável no menu.cfg**  |  **Variável no livecd_provas.conf**  |  **Descrição**
+
+`%MSG_TIMEOUT%` - `msg_timeout` - Mensagem exibida quando o menu aparece, com um contador de segundos regressivo.
+`%MSG_BOTTOM%` - `msg_bottom` - Mensagem exibida no rodapé da tela onde aparece o menu.
+`%PROVAS_VERSION%` - `provas_version` - Versão do LiveCD de provas.
+
+
+**OBS:** O arquivo menu.cfg.utf-8 está codificado em _utf-8_, mas para que os caracteres acentuados funcionem corretamente no menu de boot, o arquivo deve ser convertido para _iso-8859-1_, que é o _charset_ da fonte utilizada no menu, isto é feito pelos scripts de geração da ISO.
+
+
+### pt_BR.hlp.utf-8
 
 Este é o arquivo de ajuda acessível através da tecla _F1_ no menu de boot. O nome deste arquivo, a tecla de acesso e a cor de fundo da tela, são definidos no arquivo _isolinux.cfg_ através da diretiva _F1 pt_BR.hlp #80303030_.
 

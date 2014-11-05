@@ -35,13 +35,17 @@ Executando pela primeira vez
 Após fazer uma cópia do repositório localmente, basta entrar no diretório da sua cópia, que será *livecd-provas* se você não tiver definido um nome diferente, e executar o comando *make*, o script principal verificará se todas as dependências estão instaladas, se não estiverem ele exibirá a seguinte mensagem com as dependências que estão faltando, para instalá-las basta digitar *sim*, pressionar *ENTER* e aguardar a instalação ser concluída.
 
 
+
 ![livecd_provas1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/f117c165e9/livecd_provas1.png)
+
 
 
 Quando as dependências estiverem instaladas, o Menu Principal será exibido, ele será similar a este:
 
 
+
 ![livecd_provas2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5f91abfc1d/livecd_provas2.png)
+
 
 
 Descrição das opções do Menu Principal

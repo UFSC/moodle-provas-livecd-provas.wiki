@@ -35,15 +35,13 @@ Executando pela primeira vez
 Após fazer uma cópia do repositório localmente, basta entrar no diretório da sua cópia, que será *livecd-provas* se você não tiver definido um nome diferente, e executar o comando *make*, o script principal verificará se todas as dependências estão instaladas, se não estiverem ele exibirá a seguinte mensagem com as dependências que estão faltando, para instalá-las basta digitar *sim*, pressionar *ENTER* e aguardar a instalação ser concluída.
 
 
-!livecd_provas1.png!
-
+![livecd_provas1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/f117c165e9/livecd_provas1.png)
 
 
 Quando as dependências estiverem instaladas, o Menu Principal será exibido, ele será similar a este:
 
 
-
-!livecd_provas2.png!
+![livecd_provas2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5f91abfc1d/livecd_provas2.png)
 
 
 Descrição das opções do Menu Principal
@@ -76,17 +74,17 @@ Gera apenas uma nova ISO, desde que exista um ROOT_FS válido no diretório de t
 
 ### [6] Gerar novamente os pacote debian do Moodle Provas
 
-Gera uma nova versão dos pacotes presentes no diretório _packages/src_, exceto o pacote _moodle-provas-config_.
+Gera uma nova versão dos pacotes presentes no diretório *packages/src*, exceto o pacote *moodle-provas-config*.
 
 
 ### [7] Gerar novamente os pacotes debian do lxpanel e lxsession (com os patches)
 
-Gera uma nova versão dos pacotes lxpanel e lxsession, com os patches presentes nos diretórios _packages/src_3rd_party_. Note que estes pacotes só podem ser gerados na mesma arquitetura de hardware do sistema operacional, ou seja, se seu sistema for de 64-bit, ele só poderá gerar a versão de 64-bit do pacote, para gerar a versão de 32-bit você precisa executar essa opção em um sistema de 32-bit.
+Gera uma nova versão dos pacotes lxpanel e lxsession, com os patches presentes nos diretórios *packages/src_3rd_party*. Note que estes pacotes só podem ser gerados na mesma arquitetura de hardware do sistema operacional, ou seja, se seu sistema for de 64-bit, ele só poderá gerar a versão de 64-bit do pacote, para gerar a versão de 32-bit você precisa executar essa opção em um sistema de 32-bit.
 
 
 ### [8] Gerar novamente o pacote debian do JRE da Oracle (Java)
 
-Gera uma nova versão do pacote _oracle-java7-jre_ presente no diretório _packages/src_3rd_party_, o pacote gerado será para a arquitetura de hardware definida no arquivo _config/livecd_provas.conf_.
+Gera uma nova versão do pacote *oracle-java7-jre* presente no diretório *packages/src_3rd_party*, o pacote gerado será para a arquitetura de hardware definida no arquivo *config/livecd_provas.conf*.
 
 
 ### [9] Gerar novamente o pacote .tar.gz do bootstrap (base do sistema)
@@ -124,8 +122,6 @@ Por exemplo:
 
 ### Arquitetura do Hardware
 
-Sempre que o menu principal for exibido, a arquitetura do hardware que está configurada no arquivo _config/livecd_provas.conf_ será exibida desta forma:
+Sempre que o menu principal for exibido, a arquitetura do hardware que está configurada no arquivo *config/livecd_provas.conf* será exibida desta forma:
 
-<pre>
- * Qual ação deseja executar? (Arquitetura: i386)
-</pre>
+`* Qual ação deseja executar? (Arquitetura: i386)`

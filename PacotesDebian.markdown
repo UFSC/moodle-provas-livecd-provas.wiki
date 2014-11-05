@@ -8,6 +8,7 @@ A maior parte das alterações realizadas no sistema do LiveCD e a instalação 
 
 **OBS:** Alguns pacotes contêm *patches*, que são arquivos com as modificações que devem ser aplicadas a algum arquivo, estes *patches* são gerados a partir do arquivo original (copiado com a extensão *.orig*) e do arquivo modificado (copiado com a extensão *.modif*), os *patches* estão no formato *diff unificado*, que é gerado pelo seguinte comando: `diff -u arquivo.orig arquivo.modif > arquivo.patch`
 
+
 Pacote firefox-default-settings
 -------------------------------
 
@@ -31,6 +32,7 @@ Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copia
 * */usr/lib/firefox/chrome.manifest.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
 * */usr/lib/firefox/firefox.cfg* - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
 * */usr/lib/firefox/firefox.cfg.tpl* - Arquivo modelo do *autoconfig* do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
+
 
 Pacote lxde-default-settings
 ----------------------------
@@ -60,6 +62,7 @@ Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copia
 * */usr/share/applications/lxde-logout.desktop.orig* - Arquivo original.
 * */usr/share/applications/lxde-logout.desktop.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
 
+
 Pacote moodle-multiseat
 -----------------------
 
@@ -87,6 +90,8 @@ Pacote moodle-provas
 --------------------
 
 Este pacote instala os principais scripts de inicialização e configuração do sistema de provas, maiores detalhes na página [Inicialização do LiveCD de provas](LiveCDProvas).
+
+**Dependências principais**: `TODO`
 
 **Arquivos do pacote:**
 
@@ -153,7 +158,7 @@ Pacote network-diagnostic
 
 Este pacote instala o programa de diagnóstico da conexão de rede, descrito com mais detalhes na página [Programa de Diagnóstico da Conexão de Rede](NetworkDiagnostic).
 
-**Dependências principais**: TODO.
+**Dependências principais**: `TODO`
 
 **Arquivos do pacote:**
 

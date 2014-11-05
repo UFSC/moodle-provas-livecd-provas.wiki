@@ -141,18 +141,18 @@ Este arquivo pode ser gerado pelo configurador *obconf*, que é o configurador v
 
 Neste arquivo é possível desativar o menu contextual que aparece ao clicar com o botão direito na área de trabalho e sobre a barra de título das janelas, para isso é necessário remover a *action* associada ao botão direito (*Right*), conforme descrito abaixo. Nele também é possível modificar e remover atalhos de teclado.
 
-#### Desativar menu contextual da barra de título
+**Desativar menu contextual da barra de título**
 
 Dentro do contexto `<context name="Titlebar">`, procurar `<mousebind button="Right" action="Press">` e remover toda tag `<action name="ShowMenu"> * </action>`.
 
 
-#### Desativar menu contextual da área de trabalho
+**Desativar menu contextual da área de trabalho**
 
 Dentro do contexto `<context name="Root">`, procurar `<mousebind button="Right" action="Press">` e remover toda tag `<action name="ShowMenu"> * </action>`.
 
 Para essa opção funcionar completamente, o menu do gerenciador de janelas (*OpenBox*) deve estar ativado, essa opção é configurada nas *Preferências da área de trabalho*, aba *Avançado* e marcando a opção *Mostrar o menu do gerenciador de janelas quando a área de trabalho for clicada*. Essa opção é controlada pelo parâmetro `show_wm_menu` do arquivo de configuração do *PCManFM* , arquivo *$HOME/.config/pcmanfm/LXDE/pcmanfm.conf*, que é descrito abaixo.
 
-#### Modificando os atalhos de teclado
+**Modificando os atalhos de teclado**
 
 No CD de provas não faz sentido ter alguns atalhos padrões do LXDE ativados, como a tecla de *printscreen* e atalhos para alternar as áreas de trabalho, portanto toda a seção `<keyboard> </keyboard>` pode ser substituída pela seguinte, que ativa somente os atalhos essenciais:
 
@@ -210,9 +210,9 @@ No CD de provas não faz sentido ter alguns atalhos padrões do LXDE ativados, c
 
 ### $HOME/.config/pcmanfm/LXDE/pcmanfm.conf
 
-Neste arquivo são configuradas as opções do gerenciador de arquivos e também o *papel de parede da área de trabalho*, através do parâmetro _wallpaper_, abaixo outras configurações necessárias:
+Neste arquivo são configuradas as opções do gerenciador de arquivos e também o *papel de parede da área de trabalho*, através do parâmetro *wallpaper*, abaixo outras configurações necessárias:
 
-<pre>
+```
 # Desativa o automount do LXDE
 [volume]
 mount_on_startup=0
@@ -221,23 +221,23 @@ autorun=0
 
 # Ativa o menu do OpenBox na área de trabalho
 show_wm_menu=1
-</pre>
+```
 
-h3. /usr/share/applications/lxde-logout.desktop
+### /usr/share/applications/lxde-logout.desktop
 
-Atalho que é chamado pelo botão de logout do lxpanel, deve-se adicionar a tradução para português, adicionando a seguinte linha:
+Atalho que é chamado pelo botão de logout do *lxpanel*, deve-se adicionar a tradução para português, adicionando a seguinte linha:
 
-<pre>
-Name[pt_BR]=Desligar o computador
-</pre>
+`Name[pt_BR]=Desligar o computador`
 
-h1. Patches
 
-Esta seção contém informações sobre pacotes que precisam de patches para terem o comportamento desejado no LiveCD, como são programas escritos em C, eles devem ser recompilados em uma máquina ou ambiente virtual que tenha a mesma versão do sistema de provas e a mesma arquitetura, seja ela 32-bit ou 64-bit. Abaixo é descrito o procedimento genérico, pois os patches são específicos para cada pacote, dessa forma, existe no repositório um shell script para geração automática de cada pacote.
+Patches
+-------
+
+Esta seção contém informações sobre pacotes que precisam de *patches* para terem o comportamento desejado no LiveCD, como são programas escritos na linguagem de programação C, eles devem ser recompilados em uma máquina ou ambiente virtual que tenha a mesma versão do sistema de provas e a mesma arquitetura, seja ela 32-bit ou 64-bit, que é a forma mais simples, ou via *cross-compiling*. Abaixo é descrito o procedimento genérico, pois os *patches* são específicos para cada pacote, dessa forma, existe no repositório um shell script para geração automática de cada pacote.
 
 Procedimento genérico de recompilação de um pacote deb:
 
-<pre>
+```
 # Instalar os pacotes necessários para recompilar um pacote deb
 apt-get install build-essential fakeroot dpkg-dev
 
@@ -258,16 +258,16 @@ patch ORIGINAL PATCH
 
 # Compilar e gerar o pacote
 dpkg-buildpackage -rfakeroot -b
-</pre>
+```
 
-h2. lxsession-logout (pacote lxsession)
+### lxsession-logout (pacote lxsession)
 
-Este é o executável responsável por mostrar as opções de encerramento da sessão ao usuário: _Encerrar sessão_, _Desligar_, _Reiniciar_, _Hibernar_ e _Suspender_, essas opções só aparecem se estiverem disponíveis no sistema e o usuário tiver poder para executá-las, ele é instalado pelo pacote _lxsession_. Infelizmente essas opções que aparecem não podem ser removidas via configuração, algumas até podem ser inibidas alterando arquivos de configuração do _policyKit_ (veja detalhes "aqui":http://forum.lxde.org/viewtopic.php?f=23&t=8539), como é o caso das opções _Hibernar_ e _Suspender_, mas as demais opções só podem ser removidas aplicando-se patches ao código fonte do _lxsession-logout_ e recompilando-o.
+Este é o executável responsável por mostrar as opções de encerramento da sessão ao usuário: *Encerrar sessão*, *Desligar*, *Reiniciar*, *Hibernar* e *Suspender*, essas opções só aparecem se estiverem disponíveis no sistema e o usuário tiver poder para executá-las, ele é instalado pelo pacote *lxsession*. Infelizmente essas opções que aparecem não podem ser removidas via configuração, algumas até podem ser inibidas alterando arquivos de configuração do *policyKit* (veja detalhes [aqui](http://forum.lxde.org/viewtopic.php?f=23&t=8539)), como é o caso das opções *Hibernar* e *Suspender*, mas as demais opções só podem ser removidas aplicando-se *patches* ao código fonte do *lxsession-logout* e recompilando-o.
 
-No LiveCD são necessárias apenas as opções _Desligar_ e _Cancelar_, portanto as demais opções são desativadas pela aplicação dos patches que estão no repositório.
+No LiveCD são necessárias apenas as opções *Desligar* e *Cancelar*, portanto as demais opções são desativadas pela aplicação dos *patches* que estão no repositório.
 
-h2. lxpanel (pacote lxpanel)
+### lxpanel (pacote lxpanel)
 
-Este executável é a barra de tarefas do LXDE (_dock_ em inglês), onde ficam os aplicativos abertos, atalhos e o relógio do sistema, ele é instalado pelo pacote _lxpanel_.
+Este executável é a barra de tarefas do LXDE (*dock* em inglês), onde ficam os aplicativos abertos, atalhos e o relógio do sistema, ele é instalado pelo pacote *lxpanel*.
 
-A maioria das suas opções podem ser configuradas no arquivo $HOME/.config/lxpanel/LXDE/panels/panel, porém uma das opções desejadas, que é desativar o menu que aparece ao clicar com o botão direito sobre ele, não está disponível, portanto este menu só pode ser desativado aplicando-se um patch ao seu código fonte e recompilando-o. O patch está no repositório.
+A maioria das suas opções podem ser configuradas no arquivo *$HOME/.config/lxpanel/LXDE/panels/panel*, porém uma das opções desejadas, que é desativar o menu que aparece ao clicar com o botão direito sobre ele, não está disponível, portanto este menu só pode ser desativado aplicando-se um *patch ao seu código fonte e recompilando-o. O *patch* está no repositório.

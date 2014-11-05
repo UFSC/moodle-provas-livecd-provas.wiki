@@ -1,57 +1,66 @@
-h1. Configuração do ambiente gráfico LXDE
+Configuração do ambiente gráfico LXDE
+=====================================
 
-{{>toc}}
-
-"LXDE":http://lxde.org é um ambiente gráfico simples, rápido e leve, que tem como _Window Manager_ padrão o "OpenBox":http://openbox.org. O objetivo desta página é descrever todo o processo de personalização visual e funcional deste ambiente.
+[LXDE](http://lxde.org) é um ambiente gráfico simples, rápido e leve, que tem como *Window Manager* padrão o [OpenBox](http://openbox.org). O objetivo desta página é descrever todo o processo de personalização visual e funcional deste ambiente.
 
 
-h1. Mais informações
+Mais informações
+----------------
 
 * http://en.wikipedia.org/wiki/LXDE
 * http://en.wikipedia.org/wiki/Openbox
 
-h1. O LXDE no Ubuntu
 
-O pacote _lxde_ no Ubuntu 12.04 contém a versão 0.5.0 deste ambiente gráfico, o tema padrão que o acompanha tem um visual razoável, que pode ser consideravelmente melhorado realizando a instalação de alguns pacotes extras e fazendo alguns ajustes na interface. Ao mesmo tempo, existe uma distribuição baseada no Ubuntu, chamada "Lubuntu":http://lubuntu.net, ela tem como ambiente gráfico o LXDE e vem configurado por padrão com um tema bastante atrativo. Felizmente este tema está disponível no repositório oficial do Ubuntu (repositório _universe_) no pacote _lubuntu-artwork_ e _lubuntu-icon-theme_, este tema será usado como base para a personalização do ambiente gráfico do LiveCD. A arte do _Lubuntu_ também pode ser obtida em http://lubuntublog.blogspot.com.br/p/artwork.html
+O LXDE no Ubuntu
+----------------
 
-h1. Principais componentes do LXDE
+O pacote *lxde* no Ubuntu 12.04 contém a versão `0.5.0` deste ambiente gráfico, o tema padrão que o acompanha tem um visual razoável, que pode ser consideravelmente melhorado realizando a instalação de alguns pacotes extras e fazendo alguns ajustes na interface. Ao mesmo tempo, existe uma distribuição baseada no Ubuntu, chamada [Lubuntu](http://lubuntu.net), ela tem como ambiente gráfico o LXDE e vem configurado por padrão com um tema bastante atrativo. Felizmente este tema está disponível no repositório oficial do Ubuntu (repositório *universe*) no pacote *lubuntu-artwork* e *lubuntu-icon-theme*, este tema será usado como base para a personalização do ambiente gráfico do LiveCD. A arte do *Lubuntu* também pode ser obtida em http://lubuntublog.blogspot.com.br/p/artwork.html
 
-h2. lxpanel
 
-É o aplicativo que funciona como _dock_ no desktop, nele estão localizados o menu principal, a lista de janelas abertas, atalhos e a bandeja do sistema, com os ícones de notificação de alguns aplicativos, como o controle de volume e gerenciador da conexão de rede. É instalado pelo pacote com o mesmo nome.
+Principais componentes do LXDE
+------------------------------
 
-h2. lxsession
+### lxpanel
 
-É o aplicativo responsável por gerenciar a sessão ativa no X. É instalado pelo pacote com o mesmo nome e inclui também o aplicativo _lxsession-logout_, responsável por oferecer as opções de encerramento da sessão (Desligar, Reiniciar, etc.)
+É o aplicativo que funciona como *dock* na área de trabalho, nele estão localizados o menu principal, a lista de janelas abertas, atalhos e a bandeja do sistema, com os ícones de notificação de alguns aplicativos, como o controle de volume e gerenciador da conexão de rede. É instalado pelo pacote com o mesmo nome.
 
-h2. pcmanfm
+
+### lxsession
+
+É o aplicativo responsável por gerenciar a sessão ativa no X. É instalado pelo pacote com o mesmo nome e inclui também o aplicativo *lxsession-logout*, responsável por oferecer as opções de encerramento da sessão (Desligar, Reiniciar, etc.)
+
+
+### pcmanfm
 
 É o gerenciador de arquivos padrão do LXDE.
 
-h2. openbox
+
+### openbox
 
 É o gerenciador de janelas padrão do LXDE.
 
 
-h1. Atalhos de teclado
+Atalhos de teclado
+------------------
 
-Atalhos úteis para testes, pois o livecd não tem arquivos de atalho para eles.
+Atalhos úteis para testes, pois o LiveCD não tem arquivos de atalho para eles.
 
-* *Ctrl + Alt + D* : Abre o gerenciador de arquivos (pcmanfm)
-* *Ctrl + Alt + T* : Abre o emulador de terminal (lxterminal)
+* *Ctrl + Alt + D* : Abre o gerenciador de arquivos (*pcmanfm*)
+* *Ctrl + Alt + T* : Abre o emulador de terminal (*lxterminal*)
 
 
-h1. Configuração visual
+Configuração visual
+-------------------
 
-h2. Instalação dos pacotes necessários
+### Instalação dos pacotes necessários
 
 Pressupõe-se que um servidor X já esteja instalado e configurado (Xorg).
 
-<pre>
+```
 apt-get install lxde lubuntu-artwork lubuntu-icon-theme dmz-cursor-theme murrine-themes gtk2-engines gtk2-engines-pixbuf --no-install-recommends
-</pre>
+```
 
-*Descrição*
+**Descrição**
 
 * *lxde* - Base do LXDE
 * *lubuntu-artwork* - Tema do Lubuntu, papel de parede, etc

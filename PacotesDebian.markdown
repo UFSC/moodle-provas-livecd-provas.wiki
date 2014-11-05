@@ -28,60 +28,63 @@ Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copia
 * */etc/skel/.mozilla/firefox/profile.default/chrome/userChrome.css* - Configuração padrão da interface do Firefox.
 * */usr/lib/firefox/chrome.manifest.modif* - Arquivo modificado - Contêm bloqueios para algumas páginas especiais do Firefox.
 * */usr/lib/firefox/chrome.manifest.orig* - Arquivo original.
-* */usr/lib/firefox/chrome.manifest.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
+* */usr/lib/firefox/chrome.manifest.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
 * */usr/lib/firefox/firefox.cfg* - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
 * */usr/lib/firefox/firefox.cfg.tpl* - Arquivo modelo do *autoconfig* do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
 
 Pacote lxde-default-settings
 ----------------------------
 
-Este pacote instala as configurações personalizadas do ambiente gráfico _LXDE_, descritas na página [[ConfiguracaoLXDE|Configuração do ambiente gráfico LXDE]].
+Este pacote instala as configurações personalizadas do ambiente gráfico _LXDE_, descritas na página [Configuração do ambiente gráfico LXDE](ConfiguracaoLXDE).
 
-Alguns arquivos são adicionados ao diretório _/etc/skel_, para que sejam copiados para o diretório _HOME_ de novos usuários adicionados ao sistema.
+Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copiados para o diretório *HOME* de novos usuários adicionados ao sistema.
 
-*Dependências principais*: Este pacote depende do pacote *lxde*, pois ele deve aplicar _patches_ durante a instalação em alguns arquivos instalados pelo _lxde_.
+**Dependências principais**: Este pacote depende do pacote **lxde**, pois ele deve aplicar *patches* durante a instalação em alguns arquivos instalados pelo *lxde*.
 
-*Arquivos do pacote:*
+**Arquivos do pacote:**
 
-*/etc/gtk-2.0/gtkrc* - Define o tema padrão de aplicações GTK, é o tema das janelas que os programas do LXDE terão.
-*/etc/skel/.config/lxpanel/LXDE/config* - Configuração do _FileManager_, _Terminal_ e _Logout_ do LXDE.
-*/etc/skel/.config/lxpanel/LXDE/panels/panel* - Configuração padrão do _lxpanel_ (barra de tarefas e atalhos do LXDE).
-*/etc/skel/.config/openbox/lxde-rc.xml* - Configuração principal das janelas e atalhos do LXDE (é um arquivo XML).
-*/etc/skel/.config/pcmanfm/LXDE/pcmanfm.conf* - Configuração do gerenciador de arquivos (PCManFM), inclui a configuração do desktop (papel de parede e cia).
-*/etc/xdg/lxsession/LXDE/desktop.conf.modif* - Arquivo modificado - Configuração principal do visual do LXDE, tema, fontes, etc.
-*/etc/xdg/lxsession/LXDE/desktop.conf.orig* - Arquivo original.
-*/etc/xdg/lxsession/LXDE/desktop.conf.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/opt/provas/images/logout-banner.png* - Imagem padrão exibida na tela de logout/desligar.
-*/opt/provas/images/wallpaper.png* - Papel de parede padrão da área de trabalho.
-*/usr/bin/lxde-logout.modif* - Arquivo modificado - Script de logout do LXDE, contém a mensagem exibida na tela de logout/desligar e o nome da imagem utilizada.
-*/usr/bin/lxde-logout.orig* - Arquivo original.
-*/usr/bin/lxde-logout.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/usr/share/applications/lxde-logout.desktop.modif* - Arquivo modificado - Atalho padrão do botão de logout/desligar do LXDE.
-*/usr/share/applications/lxde-logout.desktop.orig* - Arquivo original.
-*/usr/share/applications/lxde-logout.desktop.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
+* */etc/gtk-2.0/gtkrc* - Define o tema padrão de aplicações GTK, é o tema das janelas que os programas do LXDE terão.
+* */etc/skel/.config/lxpanel/LXDE/config* - Configuração do *FileManager*, *Terminal* e *Logout* do LXDE.
+* */etc/skel/.config/lxpanel/LXDE/panels/panel* - Configuração padrão do *lxpanel* (barra de tarefas e atalhos do LXDE).
+* */etc/skel/.config/openbox/lxde-rc.xml* - Configuração principal das janelas e atalhos do LXDE (é um arquivo XML).
+* */etc/skel/.config/pcmanfm/LXDE/pcmanfm.conf* - Configuração do gerenciador de arquivos (*PCManFM*), inclui a configuração do desktop (papel de parede e cia).
+* */etc/xdg/lxsession/LXDE/desktop.conf.modif* - Arquivo modificado - Configuração principal do visual do LXDE, tema, fontes, etc.
+* */etc/xdg/lxsession/LXDE/desktop.conf.orig* - Arquivo original.
+* */etc/xdg/lxsession/LXDE/desktop.conf.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */opt/provas/images/logout-banner.png* - Imagem padrão exibida na tela de logout/desligar.
+* */opt/provas/images/wallpaper.png* - Papel de parede padrão da área de trabalho.
+* */usr/bin/lxde-logout.modif* - Arquivo modificado - Script de logout do LXDE, contém a mensagem exibida na tela de logout/desligar e o nome da imagem utilizada.
+* */usr/bin/lxde-logout.orig* - Arquivo original.
+* */usr/bin/lxde-logout.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
+* */usr/share/applications/lxde-logout.desktop.modif* - Arquivo modificado - Atalho padrão do botão de logout/desligar do LXDE.
+* */usr/share/applications/lxde-logout.desktop.orig* - Arquivo original.
+* */usr/share/applications/lxde-logout.desktop.patch* - *Patch* gerado manualmente a partir do arquivo original e do modificado.
 
-h2. Pacote moodle-multiseat
+Pacote moodle-multiseat
+-----------------------
 
-Este pacote instala o suporte a multiterminal, que é descrito na página [[SuporteMultiterminal|Suporte a Multiterminal]].
+Este pacote instala o suporte a multiterminal, que é descrito na página [Suporte a Multiterminal](SuporteMultiterminal).
 
-*Dependências principais*: Este pacote depende do pacote *moodle-provas*.
+**Dependências principais**: Este pacote depende do pacote **moodle-provas**.
 
-*Arquivos do pacote:*
+**Arquivos do pacote:**
 
-*/opt/provas/multiseat/includes/functions.sh* - Diversas funções utilizadas pelos shell scripts.
-*/opt/provas/multiseat/logging.yaml* - Arquivo de configuração das opções de log do script _setup.py_.
-*/opt/provas/multiseat/pre-setup.sh* - Script disparado pela função _start_multiseat_mode()_ do pacote _moodle-provas_ (arquivo _/opt/provas/includes/functions.sh_).
-*/opt/provas/multiseat/scripts/get_audio_devices.sh* - Script que retorna a lista de dispositivos de áudio.
-*/opt/provas/multiseat/setup.py* - Script disparado pela função _start_multiseat_mode()_ do pacote _moodle-provas_ após executar o _pre-setup.sh_.
-*/opt/provas/multiseat/templates/xorg-config#.conf.tpl* - Modelo de configuração do _xorg.conf_ utilizado pelo script _/opt/provas/multiseat/pre-setup.sh_.
-*/opt/provas/multiseat/templates/xorg-seat#.conf.tpl* - Modelo de configuração do _xorg.conf_ utilizado pelo script _/opt/provas/multiseat/pre-setup.sh_.
-*/opt/provas/multiseat/ui/images/keyboard_f1.svg* - Imagem do teclado usada pela interface.
-*/opt/provas/multiseat/ui/images/mouse.svg* - Imagem do mouse usada pela interface.
-*/opt/provas/multiseat/ui/pt_BR.yaml* - Arquivo que contêm todas as mensagens que aparecem na interface.
-*/opt/provas/multiseat/ui/ui.glade* - Arquivo XML que define as janelas da interface.
-*/opt/provas/multiseat/ui/ui.py* - Script que inicializa a interface gráfica de configuração do multiterminal.
+* */opt/provas/multiseat/includes/functions.sh* - Diversas funções utilizadas pelos shell scripts.
+* */opt/provas/multiseat/logging.yaml* - Arquivo de configuração das opções de log do script *setup.py*.
+* */opt/provas/multiseat/pre-setup.sh* - Script disparado pela função *start_multiseat_mode()* do pacote *moodle-provas* (arquivo */opt/provas/includes/functions.sh*).
+* */opt/provas/multiseat/scripts/get_audio_devices.sh* - Script que retorna a lista de dispositivos de áudio.
+* */opt/provas/multiseat/setup.py* - Script disparado pela função *start_multiseat_mode()* do pacote *moodle-provas* após executar o *pre-setup.sh*.
+* */opt/provas/multiseat/templates/xorg-config#.conf.tpl* - Modelo de configuração do *xorg.conf* utilizado pelo script */opt/provas/multiseat/pre-setup.sh*.
+* */opt/provas/multiseat/templates/xorg-seat#.conf.tpl* - Modelo de configuração do *xorg.conf* utilizado pelo script */opt/provas/multiseat/pre-setup.sh*.
+* */opt/provas/multiseat/ui/images/keyboard_f1.svg* - Imagem do teclado usada pela interface.
+* */opt/provas/multiseat/ui/images/mouse.svg* - Imagem do mouse usada pela interface.
+* */opt/provas/multiseat/ui/pt_BR.yaml* - Arquivo que contêm todas as mensagens que aparecem na interface.
+* */opt/provas/multiseat/ui/ui.glade* - Arquivo XML que define as janelas da interface.
+* */opt/provas/multiseat/ui/ui.py* - Script que inicializa a interface gráfica de configuração do multiterminal.
 
-h2. Pacote moodle-provas
+
+Pacote moodle-provas
+--------------------
 
 Este pacote instala os principais scripts de inicialização e configuração do sistema de provas, maiores detalhes na página [[LiveCDProvas|Inicialização do LiveCD de provas]].
 

@@ -8,7 +8,7 @@ LiveCD do Moodle Provas
 
 [Suporte a Multiterminal](SuporteMultiterminal)
 
-[Restrições de segurança](RestricoesSeguranca)
+[Restrições de segurança](RestricoesDeSeguranca)
 
 [Configuração do Menu de Boot](ConfiguracaoMenuDeBoot)
 

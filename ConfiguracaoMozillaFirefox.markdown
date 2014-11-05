@@ -1,19 +1,18 @@
-h1. Configuração do Navegador Mozilla Firefox
+Configuração do Navegador Mozilla Firefox
+=========================================
 
-{{>toc}}
-
-Esta página descreve as configurações necessárias para deixar o navegador Mozilla Firefox o mais restrito possível, e sem qualquer menu acessível.
+Esta página descreve as configurações necessárias para deixar o navegador *Mozilla Firefox* o mais restrito possível, e sem qualquer menu acessível.
 
 As configurações abaixo foram atualizadas e testadas com o Firefox 29.0 e Ubuntu 12.04 LTS (as configurações da interface mudaram a partir da versão 29.0, portanto elas não servem para as versões anteriores).
 
-h2. /etc/firefox/syspref.js
+/etc/firefox/syspref.js
+-----------------------
 
-Este arquivo aplica várias restrições e alguns ajustes de execução, além de definir o nome do arquivo de _autoconfig_. A variável _%%homepage%%_ é alterada através de scripts.
+Este arquivo aplica várias restrições e alguns ajustes de execução, além de definir o nome do arquivo de *autoconfig*. A variável `%homepage%` é alterada através de scripts.
 
 Conteúdo completo do arquivo:
 
-<pre><code class="js">
-
+```
 // Parâmetros em ordem alfabética
 
 // Desativa a notificação de atualizações
@@ -66,22 +65,23 @@ lockPref("startup.homepage_welcome_url", "");
 // Desativa a instalação de extensões
 lockPref("xpinstall.enabled", false);
 lockPref("xpinstall.whitelist.required", true);
-</code></pre>
+```
 
-h2. /usr/lib/firefox/chrome.manifest
+/usr/lib/firefox/chrome.manifest
+--------------------------------
 
 Neste arquivo desativamos algumas páginas especiais do navegador.
 
 Adicionar as seguintes linhas:
 
-<pre><code class="js">
+```
 // Desativa a URL about:privatebrowsing
 override chrome://browser/content/aboutPrivateBrowsing.xhtml data:text/html,Disabled
 // Desativa a URL about:config
 override chrome://global/content/config.xul data:text/html,Disabled
 // Desativa a URL about:addons (página de instalação de Extensões)
 override chrome://mozapps/content/extensions/extensions.xul data:text/html,Disabled
-</code></pre>
+```
 
 h2. /usr/lib/firefox/firefox.cfg
 

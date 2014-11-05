@@ -1,0 +1,99 @@
+h1. Configuração do Menu de Boot
+
+{{>toc}}
+
+Esta seção descreve os procedimentos de configuração do ISOLINUX, responsável por exibir o menu de boot na inicialização do LiveCD e carregar o sistema selecionado.
+
+h2. Pacotes necessários
+
+h3. syslinux
+
+Este pacote contém os arquivos binários do _ISOLINUX_, que devem ser copiados para o diretório _/isolinux_ do LiveCD, os arquivos necessários são o _/usr/lib/syslinux/isolinux.bin_ e _/usr/lib/syslinux/vesamenu.c32_ . Estes arquivos são copiados automaticamente pela função _update_bootmenu()_.
+
+h3. console-data
+
+Este pacote contém o arquivo de fonte necessário para que o _ISOLINUX_ exiba caracteres especiais corretamente, o caminho da fonte utilizada é definido no arquivo global de configuração _livecd_provas.conf_ através da variável _console_font_, mais detalhes na seção [[ConfiguracaoMenuBoot#Fonte-do-console|Fonte do console]] abaixo.
+
+h2. Fonte do console
+
+Para que caracteres especiais (caracteres acentuados e cedilha) sejam exibidos corretamente no _ISOLINUX_, é necessário ter uma fonte que suporte a mesma codificação (_charset_) utilizada nos arquivos de menu e ajuda, como o _ISOLINUX_ não suporta _utf-8_, a codificação mais apropriada a ser utilizada para o português é a _iso-8859-1_, também conhecida como _Latin-1_, dessa forma deve-se ter uma fonte que suporte _Latin-1_ e os arquivos _menu.cfg_ e _pt_BR.hlp_ também devem ser codificados em _Latin-1_.
+
+A fonte utilizada é definida no arquivo global de configuração _livecd_provas.conf_ através da variável _console_font_, a fonte atualmente utilizada é a _/usr/share/consolefonts/lat1-16.psf.gz_ (é uma fonte de console tamanho 16 com charset _Latin-1_), ela deve ser extraída e copiada para o diretório _/isolinux_ do LiveCD com o nome _font16.psf_ , esta operação é realizada automaticamente pela função _update_bootmenu()_.
+
+O nome do arquivo de fonte é definido no arquivo *stdmenu.cfg* pela diretiva _font font16.psf_. Se não utilizássemos caracteres especiais no menu e no arquivo de ajuda, não seria necessário um arquivo de fonte separado, a fonte padrão do console seria suficiente.
+
+h2. Arquivos
+
+* *isolinux.cfg* : Arquivo de configuração principal do ISOLINUX.
+* *menu.cfg.send_logs.utf-8* : Arquivo de configuração do MENU com a opção de enviar logs.
+* *menu.cfg.utf-8* : Arquivo de configuração do MENU com as opções normais.
+* *pt_BR.hlp.utf-8* : Arquivo de ajuda que é exibido ao pressionar a tecla F1.
+* *splash.png* : Imagem exibida como plano de fundo do MENU.
+* *stdmenu.cfg* : Arquivo de configuração que contêm as opções de formatação visual.
+
+h3. isolinux.cfg
+
+Este é o arquivo de configuração principal do ISOLINUX, ele é o primeiro arquivo lido e os demais são incluídos através da diretiva _include_, essa inclusão pode ocorrer em cascata.
+
+Ele é um arquivo pequeno, pois a maior partes das configurações estão nos arquivos *menu.cfg* e *stdmenu.cfg*.
+
+O que vale destacar aqui é a diretiva @timeout %TIMEOUT%@, o parâmetro @%TIMEOUT%@ é uma variável modificada por um dos scripts de geração da ISO, o valor dela deve ser um inteiro e ela é definida pela variável _boot_timeout_ no arquivo _livecd_provas.conf_.
+
+<pre>
+# Tipo de menu padrão, vesamenu é o menu gráfico
+ui vesamenu
+
+# Opções do menu
+include menu.cfg
+
+# Timeout em milisegundos
+timeout %TIMEOUT%
+
+# Tecla | Arquivo | Cor do fundo
+F1 pt_BR.hlp #80303030
+</pre>
+
+h3. menu.cfg.utf-8 e menu.cfg.send_logs.utf-8
+
+Estes arquivos são utilizados para gerar o _menu.cfg_ que fará parte da ISO, a diferença entre eles é que o arquivo _menu.cfg.send_logs.utf-8_ possui opções para enviar arquivos de log para diagnóstico, ele será utilizado somente se a variável _enable_send_logs_ estiver definida com o valor _yes_ no arquivo _livecd_provas.conf_.
+
+O arquivo *menu.cfg* contêm todas as opções que são exibidas no menu de boot.
+
+Em ambos os arquivos as seguintes variáveis são substituídas pelos valores definidos no arquivo de configuração _livecd_provas.conf_:
+
+*Variável no menu.cfg*  |  *Variável no livecd_provas.conf*  |  *Descrição*
+
+@%MSG_TIMEOUT%@ - _msg_timeout_ - Mensagem exibida quando o menu aparece, com um contador de segundos regressivo.
+@%MSG_BOTTOM%@ - _msg_bottom_ - Mensagem exibida no rodapé da tela onde aparece o menu.
+@%PROVAS_VERSION%@ - _provas_version_ - Versão do LiveCD de provas.
+
+
+*OBS:* Estes arquivos estão codificados em _utf-8_, mas para que os caracteres acentuados funcionem corretamente no menu de boot, o arquivo deve ser convertido para _iso-8859-1_, que é o _charset_ da fonte utilizada no menu, isto é feito pelos scripts de geração da ISO.
+
+h3. pt_BR.hlp.utf-8
+
+Este é o arquivo de ajuda acessível através da tecla _F1_ no menu de boot. O nome deste arquivo, a tecla de acesso e a cor de fundo da tela, são definidos no arquivo _isolinux.cfg_ através da diretiva _F1 pt_BR.hlp #80303030_.
+
+O formato deste arquivo é especial, ele possui caracteres especiais e não imprimíveis que são usados para formatar o texto exibido pelo _ISOLINUX_, estas formatações permitem alterar a cor do texto e do fundo dele.
+
+Detalhes sobre os caracteres especiais de formatação podem ser consultados nos seguintes sites:
+
+http://avmlinux.blogspot.com.br/2010/03/guia-de-referencia-do-isolinux-parte-2.html (seção _DISPLAY filename_)
+http://www.syslinux.org/wiki/index.php/SYSLINUX#What_is_the_DISPLAY_File_Format.3F
+
+h3. splash.png
+
+Esta é a imagem utilizada como fundo do menu de boot, ela deve ter resolução 640x480. Recomenda-se que ela seja uma imagem pequena e sem muitos efeitos do tipo gradiente, pois em alguns computadores o menu de boot pode ficar lento para exibir as mudanças.
+
+O nome do arquivo de imagem é definido no arquivo *stdmenu.cfg* pela diretiva _menu background splash.png_.
+
+h3. stdmenu.cfg
+
+Este arquivo define a aparência e comportamento do menu de boot, ele é incluído pela diretiva _include_ no arquivo *menu.cfg*, abaixo são descritas algumas das diretivas usadas.
+
+_menu background splash.png_ - Define o nome da imagem de fundo do menu.
+_font font16.psf_ - Define o nome do arquivo de fonte usada no menu.
+_allowoptions 0_ - Desativa a edição dos parâmetros do kernel quando o valor é _0_ (zero).
+_prompt 0_ - Exibe o prompt _boot:_ somente se a tecla _Alt_ ou _Shift_ estiver pressionada quando o valor é _0_ (zero).
+_noescape 1_ - Ignora as teclas de escape _Shift/Alt/Caps Lock/Scroll_. Deve ser utilizada com a diretiva _PROMPT 0_ para forçar a opção de boot padrão.
+_menu color <element> <ansi> <foreground> <background> <shadow> - Define a formatação das mensagens.

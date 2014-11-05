@@ -1,20 +1,25 @@
-h1. Configuração do Menu de Boot
+Configuração do Menu de Boot
+============================
 
-{{>toc}}
+Esta seção descreve os procedimentos de configuração do **ISOLINUX**, responsável por exibir o menu de inicialização do LiveCD e carregar o sistema selecionado.
 
-Esta seção descreve os procedimentos de configuração do ISOLINUX, responsável por exibir o menu de boot na inicialização do LiveCD e carregar o sistema selecionado.
 
-h2. Pacotes necessários
+Pacotes necessários
+-------------------
 
-h3. syslinux
 
-Este pacote contém os arquivos binários do _ISOLINUX_, que devem ser copiados para o diretório _/isolinux_ do LiveCD, os arquivos necessários são o _/usr/lib/syslinux/isolinux.bin_ e _/usr/lib/syslinux/vesamenu.c32_ . Estes arquivos são copiados automaticamente pela função _update_bootmenu()_.
+### syslinux
 
-h3. console-data
+Este pacote contém os arquivos binários do *ISOLINUX*, que devem ser copiados para o diretório */isolinux* do LiveCD, os arquivos necessários são o */usr/lib/syslinux/isolinux.bin* e */usr/lib/syslinux/vesamenu.c32* . Estes arquivos são copiados automaticamente pela função `update_bootmenu()`.
 
-Este pacote contém o arquivo de fonte necessário para que o _ISOLINUX_ exiba caracteres especiais corretamente, o caminho da fonte utilizada é definido no arquivo global de configuração _livecd_provas.conf_ através da variável _console_font_, mais detalhes na seção [[ConfiguracaoMenuBoot#Fonte-do-console|Fonte do console]] abaixo.
 
-h2. Fonte do console
+### console-data
+
+Este pacote contém o arquivo de fonte necessário para que o *ISOLINUX* exiba caracteres especiais corretamente, o caminho da fonte utilizada é definido no arquivo global de configuração *config/livecd_provas.conf* através da variável *console_font*, mais detalhes na seção [Fonte do console](ConfiguracaoMenuBoot#Fonte-do-console) abaixo.
+
+
+Fonte do console
+----------------
 
 Para que caracteres especiais (caracteres acentuados e cedilha) sejam exibidos corretamente no _ISOLINUX_, é necessário ter uma fonte que suporte a mesma codificação (_charset_) utilizada nos arquivos de menu e ajuda, como o _ISOLINUX_ não suporta _utf-8_, a codificação mais apropriada a ser utilizada para o português é a _iso-8859-1_, também conhecida como _Latin-1_, dessa forma deve-se ter uma fonte que suporte _Latin-1_ e os arquivos _menu.cfg_ e _pt_BR.hlp_ também devem ser codificados em _Latin-1_.
 

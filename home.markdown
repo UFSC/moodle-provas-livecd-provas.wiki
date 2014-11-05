@@ -4,16 +4,16 @@ LiveCD do Moodle Provas
 
 [Geração automatizada de uma nova ISO do LiveCD](GeracaoAutomatizadaDoLiveCD)
 
-[Descrição dos pacotes Debian](https://redmine.setic.ufsc.br/projects/provasonline/wiki/PacotesDebian)
+[Descrição dos pacotes Debian](PacotesDebian)
 
-[Suporte a Multiterminal](https://redmine.setic.ufsc.br/projects/provasonline/wiki/SuporteMultiterminal)
+[Suporte a Multiterminal](SuporteMultiterminal)
 
-[Restrições de segurança](https://redmine.setic.ufsc.br/projects/provasonline/wiki/RestricoesSeguranca)
+[Restrições de segurança](RestricoesSeguranca)
 
-[Configuração do Menu de Boot](https://redmine.setic.ufsc.br/projects/provasonline/wiki/ConfiguracaoMenuBoot)
+[Configuração do Menu de Boot](ConfiguracaoMenuDeBoot)
 
-[Configuração do ambiente gráfico LXDE](https://redmine.setic.ufsc.br/projects/provasonline/wiki/ConfiguracaoLXDE)
+[Configuração do ambiente gráfico LXDE](ConfiguracaoLXDE)
 
-[Configuração do navegador Mozilla Firefox](https://redmine.setic.ufsc.br/projects/provasonline/wiki/ConfiguracaoMozillaFirefox)
+[Configuração do navegador Mozilla Firefox](ConfiguracaoMozillaFirefox)
 
-[Configuração de um repositório de pacotes deb](https://redmine.setic.ufsc.br/projects/provasonline/wiki/ConfigurandoUmRepositorioDebian)
+[Configuração de um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)

@@ -15,19 +15,20 @@ Este pacote contém os arquivos binários do *ISOLINUX*, que devem ser copiados 
 
 ### console-data
 
-Este pacote contém o arquivo de fonte necessário para que o *ISOLINUX* exiba caracteres especiais corretamente, o caminho da fonte utilizada é definido no arquivo global de configuração *config/livecd_provas.conf* através da variável *console_font*, mais detalhes na seção [Fonte do console](ConfiguracaoMenuBoot#Fonte-do-console) abaixo.
+Este pacote contém o arquivo de fonte necessário para que o *ISOLINUX* exiba caracteres especiais corretamente, o caminho da fonte utilizada é definido no arquivo global de configuração *config/livecd_provas.conf* através da variável *console_font*, mais detalhes na seção [Fonte do console](ConfiguracaoMenuBoot#fonte-do-console) abaixo.
 
 
 Fonte do console
 ----------------
 
-Para que caracteres especiais (caracteres acentuados e cedilha) sejam exibidos corretamente no _ISOLINUX_, é necessário ter uma fonte que suporte a mesma codificação (_charset_) utilizada nos arquivos de menu e ajuda, como o _ISOLINUX_ não suporta _utf-8_, a codificação mais apropriada a ser utilizada para o português é a _iso-8859-1_, também conhecida como _Latin-1_, dessa forma deve-se ter uma fonte que suporte _Latin-1_ e os arquivos _menu.cfg_ e _pt_BR.hlp_ também devem ser codificados em _Latin-1_.
+Para que caracteres especiais (caracteres acentuados e cedilha) sejam exibidos corretamente no *ISOLINUX*, é necessário ter uma fonte que suporte a mesma codificação (*charset*) utilizada nos arquivos de menu e ajuda, como o *ISOLINUX* não suporta *utf-8*, a segunda codificação mais apropriada a ser utilizada para o português é a *iso-8859-1*, também conhecida como *Latin-1*, dessa forma deve-se ter uma fonte que suporte *Latin-1* e os arquivos *menu.cfg* e *pt_BR.hlp* também devem ser codificados em *Latin-1*.
 
-A fonte utilizada é definida no arquivo global de configuração _livecd_provas.conf_ através da variável _console_font_, a fonte atualmente utilizada é a _/usr/share/consolefonts/lat1-16.psf.gz_ (é uma fonte de console tamanho 16 com charset _Latin-1_), ela deve ser extraída e copiada para o diretório _/isolinux_ do LiveCD com o nome _font16.psf_ , esta operação é realizada automaticamente pela função _update_bootmenu()_.
+A fonte utilizada é definida no arquivo global de configuração *config/livecd_provas.conf* através da variável *console_font*, a fonte atualmente utilizada é a */usr/share/consolefonts/lat1-16.psf.gz* (é uma fonte de console tamanho 16 com *charset* *Latin-1*), ela deve ser extraída e copiada para o diretório */isolinux* do LiveCD com o nome *font16.psf* , esta operação é realizada automaticamente pela função `update_bootmenu()`.
 
-O nome do arquivo de fonte é definido no arquivo *stdmenu.cfg* pela diretiva _font font16.psf_. Se não utilizássemos caracteres especiais no menu e no arquivo de ajuda, não seria necessário um arquivo de fonte separado, a fonte padrão do console seria suficiente.
+O nome do arquivo de fonte é definido no arquivo *stdmenu.cfg* pela diretiva `font font16.psf`. Se não utilizássemos caracteres especiais no menu e no arquivo de ajuda, não seria necessário um arquivo de fonte separado, a fonte padrão do console seria suficiente.
 
-h2. Arquivos
+Arquivos
+--------
 
 * *isolinux.cfg* : Arquivo de configuração principal do ISOLINUX.
 * *menu.cfg.send_logs.utf-8* : Arquivo de configuração do MENU com a opção de enviar logs.

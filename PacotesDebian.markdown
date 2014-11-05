@@ -1,37 +1,39 @@
-h1. Pacotes Debian
+Pacotes Debian
+==============
 
-{{>toc}}
+Introdução
+----------
 
-h2. Introdução
+A maior parte das alterações realizadas no sistema do LiveCD e a instalação de scripts desenvolvidos especialmente para o Moodle Provas, é realizada através de [pacotes debian](http://en.wikipedia.org/wiki/Deb_%28file_format%29), que nada mais são do que *containers* com os arquivos e regras de instalação destes arquivos, nesta página são descritos todos os pacotes debian utilizados pelo LiveCD do Moodle Provas.
 
-A maior parte das alterações realizadas no sistema do LiveCD e a instalação de scripts desenvolvidos especialmente para o Moodle Provas, é realizada através de "pacotes debian":http://en.wikipedia.org/wiki/Deb_%28file_format%29, que nada mais são do que _containers_ com os arquivos e regras de instalação destes arquivos, nesta página são descritos todos os pacotes debian utilizados pelo LiveCD do Moodle Provas.
+**OBS:** Alguns pacotes contêm *patches*, que são arquivos com as modificações que devem ser aplicadas a algum arquivo, estes *patches* são gerados a partir do arquivo original (copiado com a extensão *.orig*) e do arquivo modificado (copiado com a extensão *.modif*), os *patches* estão no formato *diff unificado*, que é gerado pelo seguinte comando: `diff -u arquivo.orig arquivo.modif > arquivo.patch`
 
-*OBS:* Alguns pacotes contêm _patches_, que são arquivos com as modificações que devem ser aplicadas a algum arquivo, estes _patches_ são gerados a partir do arquivo original (com extensão _.orig_) e do arquivo modificado (com extensão _.modif_), os _patches_ estão no formato diff _unificado_, que é gerado pelo seguinte comando: @diff -u arquivo.orig arquivo.modif > arquivo.patch@
+Pacote firefox-default-settings
+-------------------------------
 
-h2. Pacote firefox-default-settings
+Este pacote instala as configurações personalizadas do navegador Mozilla Firefox, descritas na página [Configuração do navegador Mozilla Firefox](ConfiguracaoMozillaFirefox).
 
-Este pacote instala as configurações personalizadas do navegador Mozilla Firefox, descritas na página [[ConfiguracaoMozillaFirefox|Configuração do navegador Mozilla Firefox]].
+A variável *%homepage%*, presente no arquivo */etc/firefox/syspref.js*, é alterada pelo script */opt/provas/start_user_apps.sh* (presente no pacote **moodle-provas**) durante a inicialização da sessão do usuário.
 
-A variável _%%homepage%%_, presente no arquivo _/etc/firefox/syspref.js_, é alterada pelo script _/opt/provas/start_user_apps.sh_ (presente no pacote *moodle-provas*) durante a inicialização da sessão do usuário.
+Alguns arquivos são adicionados ao diretório */etc/skel*, para que sejam copiados para o diretório *HOME* de novos usuários adicionados ao sistema (as contas dos usuários são criadas na inicialização do sistema).
 
-Alguns arquivos são adicionados ao diretório _/etc/skel_, para que sejam copiados para o diretório _HOME_ de novos usuários adicionados ao sistema.
+**Dependências principais**: Este pacote depende do pacote **firefox**, pois ele deve aplicar *patches* durante a instalação em alguns arquivos instalados pelo *firefox*.
 
-*Dependências principais*: Este pacote depende do pacote *firefox*, pois ele deve aplicar _patches_ durante a instalação em alguns arquivos instalados pelo _firefox_.
+**Arquivos do pacote:**
 
-*Arquivos do pacote:*
+**/etc/firefox/syspref.js.modif** - Arquivo modificado - Contêm vários bloqueios para o Firefox.
+**/etc/firefox/syspref.js.orig** - Arquivo original.
+**/etc/firefox/syspref.js.patch** - Patch gerado manualmente a partir do arquivo original e do modificado.
+**/etc/skel/.mozilla/firefox/Crash Reports/crashreporter.ini** - Configuração padrão do Crash Reporter do Firefox.
+**/etc/skel/.mozilla/firefox/profile.default/chrome/userChrome.css** - Configuração padrão da interface do Firefox.
+**/usr/lib/firefox/chrome.manifest.modif** - Arquivo modificado - Contêm bloqueios para algumas páginas especiais do Firefox.
+**/usr/lib/firefox/chrome.manifest.orig** - Arquivo original.
+**/usr/lib/firefox/chrome.manifest.patch** - Patch gerado manualmente a partir do arquivo original e do modificado.
+**/usr/lib/firefox/firefox.cfg** - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
+**/usr/lib/firefox/firefox.cfg.tpl** - Arquivo modelo do *autoconfig* do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
 
-*/etc/firefox/syspref.js.modif* - Arquivo modificado - Contêm vários bloqueios para o Firefox.
-*/etc/firefox/syspref.js.orig* - Arquivo original.
-*/etc/firefox/syspref.js.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/etc/skel/.mozilla/firefox/Crash Reports/crashreporter.ini* - Configuração padrão do Crash Reporter do Firefox.
-*/etc/skel/.mozilla/firefox/profile.default/chrome/userChrome.css* - Configuração padrão da interface do Firefox.
-*/usr/lib/firefox/chrome.manifest.modif* - Arquivo modificado - Contêm bloqueios para algumas páginas especiais do Firefox.
-*/usr/lib/firefox/chrome.manifest.orig* - Arquivo original.
-*/usr/lib/firefox/chrome.manifest.patch* - Patch gerado manualmente a partir do arquivo original e do modificado.
-*/usr/lib/firefox/firefox.cfg* - Arquivo vazio que será substituido por uma cópia do firefox.cfg.tpl durante a inicialização da sessão do usuário.
-*/usr/lib/firefox/firefox.cfg.tpl* - Arquivo modelo do _autoconfig_ do Firefox, contêm o envio automático de cabeçalhos HTTP para o servidor do Moodle Provas.
-
-h2. Pacote lxde-default-settings
+Pacote lxde-default-settings
+----------------------------
 
 Este pacote instala as configurações personalizadas do ambiente gráfico _LXDE_, descritas na página [[ConfiguracaoLXDE|Configuração do ambiente gráfico LXDE]].
 

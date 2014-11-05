@@ -53,100 +53,16 @@ Configuração inicial - Pontos chave
 * Os dispositivos */dev/multiseat/mouse#* e */dev/multiseat/keyboard#* são criados através de regras do *udev* colocadas dentro do diretório */etc/udev/rules.d/*, essas regras devem ser criadas pelo programa de configuração.
 
 
-Comandos úteis nos testes
--------------------------
-
-**Adicionar usuários**
-
-`$ useradd provas1 -m -pprovas1 -cprovas1
-$ useradd provas2 -m -pprovas2 -cprovas2`
-
-
-**Remover usuários**
-
-`$ userdel provas1
-$ userdel provas2`
-
-
-Diversos (*TODO*: Limpar)
--------------------------
-
-* Sobre monitores que desligam após alguns minutos devido ao gerenciamento de energia:
-https://help.ubuntu.com/community/MultiseatOneCard
-
-`
-# For some reason I was unable to set the following in xorg.conf
-# We need to turn off power management of the main X server because it doesn't
-# see either of the keyboards and the mice so it will enter power-saving mode
-# after 10 minutes
-xset s off
-xset dpms 0 0 0
-xset -dpms
-`
-
-
-Algumas dicas:
----------------------------------------------------
-https://bbs.archlinux.org/viewtopic.php?id=142922
-
-Here are some questions which I've solved.
-
-1. Sometimes, some key stroke will generate 'Beep' on seat0.
-   A: remember turn on "GrabDevice" on every event input device
-2. When I press seat1 keyboard's 'CapsLock', the seat0's 'CapsLock' will enable too.
-   A: same as Q1
-3. Seat0 will reset after several minutes.
-   A: don't set sharevts on seat0 of xdm's Xservers settings.
-4. One sound for multiple users.
-   A: /etc/pulse/daemon.conf
-      daemonize = yes
-      system-instance = yes
-5. Let flash support pulseaudio
-   A: yaourt -S libflashsupport-pulse
--------------------------------------------------
-
- [Útil]
- lsinput : # apt-get install input-utils
-
-
-h2. Definindo a sessão padrão - LXDE
+Definindo a sessão padrão - LXDE
+--------------------------------
 
 *TODO*: Essa configuração substitui a configuração do .xinitrc:
 
- Definir a sessão padrão do Ubuntu:
- # update-alternatives --config x-session-manager
+Definir a sessão padrão do Ubuntu:
 
- É o mesmo que mudar o link simbólico de: /etc/alternatives/x-session-manager para o executável que carrega a sessão do Window Manager, por exemplo:
+`# update-alternatives --config x-session-manager`
 
- /usr/bin/lxsession (LXDE)
- /usr/bin/gnome-session (Padrão do Ubuntu)
+É o mesmo que mudar o link simbólico de: */etc/alternatives/x-session-manager* para o executável que carrega a sessão do Window Manager, por exemplo:
 
-
-*TODO*: Configuração velha com .xinitrc, possivelmente não será usada assim:
-*/home/provas1/.xinitrc* e */home/provas2.xinitrc*
-<pre>
-exec lxsession
-</pre>
-
-h2. Arquivos de configurações gerais
-
-"/etc/rc.local":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/rc.local
-
-
-"/etc/X11/Xwrapper.config":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/X11/Xwrapper.config
-
-
-"/etc/udev/rules.d/00-multiseat.rules":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/udev/rules.d/00-multiseat.rules (temporário)
-
-h2. Scripts de configuração
-
-"/etc/multiseat/seat1.sh":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/multiseat/seat1.sh
-
-"/etc/multiseat/seat2.sh":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/multiseat/seat2.sh
-
-h2. Arquivos de configuração do Xorg (templates)
-
-"/etc/multiseat/templates/xorg-config#.conf":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/multiseat/templates/xorg-config%23.conf.tpl
-
-
-"/etc/multiseat/templates/xorg-seat#.conf":https://gitorious.setic.ufsc.br/ubuntu-multiterminal/ubuntu-multiterminal/blobs/master/etc/multiseat/templates/xorg-seat%23.conf.tpl
+* /usr/bin/lxsession (LXDE)
+* /usr/bin/gnome-session (Padrão do Ubuntu)

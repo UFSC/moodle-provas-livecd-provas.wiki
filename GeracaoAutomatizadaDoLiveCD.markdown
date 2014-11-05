@@ -1,16 +1,14 @@
 Geração Automatizada da ISO do LiveCD de Provas
 ===============================================
 
-{{>toc}}
-
-Esta página tem como objetivo descrever o funcionamento do sistema de geração automatizada da ISO do LiveCD de provas, este sistema está disponível no repositório: "Moodle Provas/livecd-provas".
+Esta página tem como objetivo descrever o funcionamento do sistema de geração automatizada da ISO do LiveCD de provas, este sistema está disponível no repositório: [Moodle Provas/livecd-provas](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/tree/master).
 
 Requisitos
 ----------
 
 Para a utilização deste sistema, é necessário atender aos seguintes requisitos:
 
-* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo https://gitlab.setic.ufsc.br/provas-online/livecd-provas/blob/master/config/livecd_provas.conf
+* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo [config/livecd_provas.conf](https://gitlab.setic.ufsc.br/provas-online/livecd-provas/blob/master/config/livecd_provas.conf)
 * O utilitário _sudo_ deve estar instalado e seu usuário deve estar autorizado a utilizá-lo.
 * O utilitário _make_ deve estar instalado.
 
@@ -24,17 +22,17 @@ As imagens do diretório _images/_ permitem uma leve personalização visual do 
 
 ### Descrição dos arquivos
 
-* *images/bootloader_splash.png* - Imagem exibida como fundo do menu de inicialização (deve ser uma imagem com poucos efeitos e com poucos kilobytes, para que o menu não fique lento).
-* *images/logout-banner.png* - Imagem exibida quando o usuário clica no botão 'Desligar'.
-* *images/wallpaper.png* - Papel de parede padrão da área de trabalho do LiveCD.
-* *livecd_provas.conf* - Arquivo de configuração da geração do LiveCD. Este arquivo contêm as opções que afetam a geração do LiveCD.
-* *moodle_provas.conf* - Arquivo de configuração interno do LiveCD. Este arquivo faz parte do pacote debian 'moodle-provas-config', que é gerado a cada nova geração do LiveCD. Ele também é lido durante a geração do LiveCD pelo arquivo 'livecd_provas.conf', pois algumas das variáveis são necessárias durante este processo.
+* **images/bootloader_splash.png** - Imagem exibida como fundo do menu de inicialização (deve ser uma imagem com poucos efeitos e com poucos kilobytes, para que o menu não fique lento).
+* **images/logout-banner.png** - Imagem exibida quando o usuário clica no botão 'Desligar'.
+* **images/wallpaper.png** - Papel de parede padrão da área de trabalho do LiveCD.
+* **livecd_provas.conf** - Arquivo de configuração da geração do LiveCD. Este arquivo contêm as opções que afetam a geração do LiveCD.
+* **moodle_provas.conf** - Arquivo de configuração interno do LiveCD. Este arquivo faz parte do pacote debian 'moodle-provas-config', que é gerado a cada nova geração do LiveCD. Ele também é lido durante a geração do LiveCD pelo arquivo *livecd_provas.conf*, pois algumas das variáveis são necessárias durante este processo.
 
 
 Executando pela primeira vez
 ----------------------------
 
-Após fazer uma cópia do repositório localmente, basta entrar no diretório _livecd-provas_ e executar o comando _make_, o script principal verificará se todas as dependências estão instaladas, se não estiverem ele exibirá a seguinte mensagem com as dependências que estão faltando, para instalá-las basta digitar 'sim', pressionar ENTER e aguardar a instalação ser concluída.
+Após fazer uma cópia do repositório localmente, basta entrar no diretório da sua cópia, que será *livecd-provas* se você não tiver definido um nome diferente, e executar o comando *make*, o script principal verificará se todas as dependências estão instaladas, se não estiverem ele exibirá a seguinte mensagem com as dependências que estão faltando, para instalá-las basta digitar *sim*, pressionar *ENTER* e aguardar a instalação ser concluída.
 
 
 !livecd_provas1.png!
@@ -73,7 +71,7 @@ Gera o SquashFS e a nova ISO, desde que exista um ROOT_FS válido no diretório 
 
 ### [5] Gerar apenas a nova ISO do LiveCD
 
-Gera apenas uma nova ISO, desde que exista um ROOT_FS válido no diretório de trabalho. Esta opção é útil caso você tenha feito alterações nas configurações do bootloader ou ativado/desativado a opção _enable_send_logs_ no arquivo _config/livecd_provas.conf_.
+Gera apenas uma nova ISO, desde que exista um ROOT_FS válido no diretório de trabalho. Esta opção é útil caso você tenha feito alterações nas configurações do bootloader ou ativado/desativado a opção *enable_send_logs* no arquivo *config/livecd_provas.conf*.
 
 
 ### [6] Gerar novamente os pacote debian do Moodle Provas

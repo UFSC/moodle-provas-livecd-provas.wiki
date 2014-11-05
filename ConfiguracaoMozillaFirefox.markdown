@@ -83,13 +83,15 @@ override chrome://global/content/config.xul data:text/html,Disabled
 override chrome://mozapps/content/extensions/extensions.xul data:text/html,Disabled
 ```
 
-h2. /usr/lib/firefox/firefox.cfg
 
-Este é o arquivo de _autoconfig_, ele contém código _javascript_ que é executado como se fosse uma extensão do firefox, o código injeta dois parâmetros (MOODLE-PROVAS-VERSION e MOODLE-PROVAS-IP) no cabeçalho _HTTP_ que é enviado ao site de provas do Moodle, o valor desses parâmetros (_%%provas_version%%_ e _%%local_ip%% / %%local_netmask%%_) e a url do servidor de provas (_%%provas_host%%_), são alterados através de scripts, antes do firefox ser aberto, pois este arquivo é lido na inicialização do navegador.
+/usr/lib/firefox/firefox.cfg
+----------------------------
+
+Este é o arquivo de *autoconfig*, ele contém código *javascript* que é executado como se fosse uma extensão do firefox, o código injeta dois parâmetros (MOODLE-PROVAS-VERSION e MOODLE-PROVAS-IP) no cabeçalho HTTP que é enviado ao site de provas do Moodle, o valor desses parâmetros (`%provas_version%` e `%local_ip%` / `%local_netmask%`) e a url do servidor de provas (`%provas_host%`), são alterados através de scripts, antes do firefox ser aberto, pois este arquivo é lido na inicialização do navegador.
 
 Criar este arquivo com o seguinte conteúdo:
 
-<pre><code class="js">
+```
 // NÃO REMOVA ESTA LINHA, a configuração é lida somente a partir da segunda linha.
 
 Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService ).addObserver({
@@ -101,19 +103,21 @@ Components.classes["@mozilla.org/observer-service;1"].getService(Components.inte
         }
     }
 },"http-on-modify-request",false);
-</code></pre>
+```
 
-h2. $HOME/.mozilla/firefox/<PROFILE>/chrome/userChrome.css
+
+$HOME/.mozilla/firefox/<PROFILE>/chrome/userChrome.css
+------------------------------------------------------
 
 Neste arquivo configuramos a interface do navegador, desativando menus e barras desnecessárias, como a extensão indica, ele é apenas um arquivo CSS, ou seja, toda a interface do Firefox é configurada via CSS.
 
-Para testar essas opções em um _profile_ alternativo, basta iniciar o Firefox com outro profile: @$ firefox -no-remote -P <nome_profile>@ (criar um _profile_ na janela que abrirá caso ele não exista), copiar este arquivo para o diretório correto (dentro do perfil criado, no subdiretório _chrome_) e executar novamente o Firefox.
+Para testar essas opções em um *profile* alternativo, basta iniciar o Firefox com outro profile: `$ firefox -no-remote -P <nome_profile>` (criar um *profile* na janela que abrirá caso ele não exista), copiar este arquivo para o diretório correto (dentro do perfil criado, no subdiretório *chrome*) e executar novamente o Firefox.
 
-Sempre que o Firefox sofrer alguma atualização em sua interface, que adicione algum novo botão ou menu desnecessário, será necessário descobrir a id ou a classe CSS deste objeto para poder desativá-lo no arquivo _userChrome.css_, pode-se utilizar a função _Inspecionar_ que agora vem com a _Barra do Desenvovedor_ no Firefox por padrão, basta abrir uma aba e acessar o seguinte endereço _chrome://browser/content/browser.xul_, em seguida ative a função _Inspecionar_ pressionando a tecla F12 e clicando na aba _Inspecionar_ (utilize o botão _Selecionar um elemento da página_ para inspecionar cada elemento da interface que abriu como um site).
+Sempre que o Firefox sofrer alguma atualização em sua interface, que adicione algum novo botão ou menu desnecessário, será necessário descobrir a id ou a classe CSS deste objeto para poder desativá-lo no arquivo *userChrome.css*, pode-se utilizar a função *Inspecionar* que agora vem com a *Barra do Desenvolvedor* no Firefox por padrão, basta abrir uma aba e acessar o seguinte endereço *chrome://browser/content/browser.xul*, em seguida ative a função *Inspecionar* pressionando a tecla *F12* e clicando na aba *Inspecionar* (utilize o botão *Selecionar um elemento da página* para inspecionar cada elemento da interface que abriu como um site).
 
 Conteúdo completo do arquivo:
 
-<pre><code class="css">
+```
 /* Versão compatível com o Firefox 29.0+ */
 
 /* Desativa o menu contextual da barra de ferramentas, pois através dele é
@@ -133,12 +137,12 @@ Conteúdo completo do arquivo:
 #nav-bar #bookmarks-menu-button,
 #nav-bar #PanelUI-menu-button
     { display: none !important; }
-</code></pre>
+```
 
 
 Versão antiga:
 
-<pre><code class="css">
+```
 /* Versão compatível com os Firefoxs anteriores ao 29.0 */
 
 /* Remove completamente a barra de menus e o botão do menu reduzido caso
@@ -161,18 +165,19 @@ Versão antiga:
 #nav-bar #downloads-button,
 #nav-bar #home-button
     { display: none !important; }
-</code></pre>
+```
 
 
-h2. Desativar o Crash Reporter
+Desativar o Crash Reporter
+--------------------------
 
 Este arquivo desativa o Crash Reporter, que é aberto sempre que o navegador fecha inesperadamente.
 
 Criar o arquivo *$HOME/.mozilla/firefox/Crash Reports/crashreporter.ini* , com o conteúdo abaixo:
 
-<pre>
+```
 [Crash Reporter]
 EmailMe=0
 IncludeURL=1
 SubmitReport=0
-</pre>
+```

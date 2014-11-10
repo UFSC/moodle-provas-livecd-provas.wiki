@@ -22,3 +22,30 @@ O comportamento esperado é o seguinte:
 6. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deve pressionar e soltar o botão esquerdo do mouse que estiver na frente deste monitor;
 
 7. Agora o desktop do segundo monitor carregará.
+
+
+Selecionar a opção [Multiterminal 1]
+
+![boot_menu2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/6d8aa2c9bd/boot_menu2.png)
+
+
+Ajuda exibida no menu de inicialização ao pressionar a tecla *F1*.
+
+![boot_menu3](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/a8b176819e/boot_menu3.png)
+
+
+Tela da verificação de erros no CD (as mensagens são exibidas em inglês atualmente e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erro nessa verificação quando ela é realizada em um *pendrive*.
+
+![cd_check_errors](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c641acbe10/cd_check_errors.png)
+
+
+Área de trabalho carregada.
+
+![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/1f9b23123b/desktop.png)
+
+
+O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
+
+![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
+
+

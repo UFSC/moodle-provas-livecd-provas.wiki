@@ -45,8 +45,10 @@ No LiveCD nenhuma das configurações feitas durante seu uso são salvas quando 
 * Possuir 2 ou mais teclados.
 * Possuir 2 ou mais mouses.
 
-Como configurar
+
+Outras páginas
 ---------------
 
+* [Funcionamento do Multiterminal no LiveCD do Moodle Provas](FuncionamentoDoMultiterminalNoCD)
 * [Configuração do Xorg](ConfiguracaoXorg)
 * [Programa de configuração automática](ConfiguracaoAutomatica)

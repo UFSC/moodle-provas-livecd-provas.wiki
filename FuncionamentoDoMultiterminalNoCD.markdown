@@ -41,11 +41,10 @@ Tela da verificação de erros no CD (as mensagens são exibidas em inglês atua
 
 Área de trabalho carregada.
 
-![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/1f9b23123b/desktop.png)
+![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/2e509e39c9/desktop.png)
 
 
 O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
 
 ![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
-
 

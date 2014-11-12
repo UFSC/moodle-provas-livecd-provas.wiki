@@ -54,7 +54,7 @@ No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comp
 Opções do Administrador
 -----------------------
 
-As opções do administrador, são aquelas que a pessoa responsável pela geração do LiveCD pode ativar ou desativar no arquivo *config/livecd_provas.conf*, atualmente existem quatro opções, que são as seguintes:
+As opções do administrador, são aquelas que o responsável pela geração do LiveCD pode ativar ou desativar no arquivo *config/livecd_provas.conf*, atualmente existem quatro opções, que são as seguintes:
 
 * enable_admin_access (Valor padrão: *no*)
 * enable_send_logs (Valor padrão: *no*)
@@ -69,12 +69,18 @@ Um menu de inicialização com todas essas opções ativadas, ficaria similar ao
 
 ### enable_admin_access
 
-Possui dois parâmetros adicionais que são utilizados quando ela está ativada:
+Esta opção ativa um usuário com poder de administrador no sistema, o nome e a senha desse usuário devem ser definidos pelos dois parâmetros abaixo:
 
 ```
 admin_user='provas'
 admin_password='XXXXXXX'
 ```
+
+Este usuário fará parte do grupo *sudo*, então ele poderá elevar seus privilégios ao nível de *root*.
+
+Esta opção também ativa a instalação do *openssh-server*, para que o LiveCD possa ser acessado via *SSH*.
+
+O acesso administrativo é ativado dentro do *CHROOT* através da função `enable_admin_access()` definida no arquivo *scripts/chroot/includes/functions_chroot.sh*.
 
 
 ### enable_send_logs

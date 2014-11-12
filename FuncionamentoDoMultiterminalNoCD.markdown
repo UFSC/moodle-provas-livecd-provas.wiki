@@ -47,22 +47,3 @@ O navegador *Mozilla Firefox* é carregado automaticamente quando a área de tra
 Caso a internet não esteja funcionando, será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível conexão via rede sem fio, neste caso ela deverá ser configurada manualmente clicando com o botão esquerdo no ícone de rede (aquele em forma de *leque*) do lado do relógio do sistema.
 
 ![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
-
-
-Opções adicionais
------------------
-
-### Ajuda no menu de inicialização
-
-A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a tecla *F1*.
-
-![boot_menu3](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/a8b176819e/boot_menu3.png)
-
-
-### Verificando a integridade do CD
-
-No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD, com o *hash MD5* calculado naquele momento, após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erros relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
-
-![cd_check_errors](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c641acbe10/cd_check_errors.png)
-
-

@@ -17,15 +17,15 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 
 1. Após selecionar no menu de inicialização a opção que tem **[multiterminal 1]** o sistema começará a carregar;
 
-2. A tela de configuração do teclado aparecerá no **primeiro monitor** (o segundo monitor permanecerá desligado), o usuário deve pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
+2. A tela de configuração do teclado aparecerá no **primeiro monitor** (o segundo monitor permanecerá desligado), o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
-3. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deve pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
+3. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
 4. Então a área de trabalho do **primeiro monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
-5. Agora o **segundo monitor** ligará e mostrará a tela de configuração do teclado, o usuário deve pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
+5. Agora o **segundo monitor** ligará e mostrará a tela de configuração do teclado, o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
-6. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deve pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
+6. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
 7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 

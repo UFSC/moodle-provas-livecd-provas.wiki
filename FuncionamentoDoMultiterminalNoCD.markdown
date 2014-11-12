@@ -30,6 +30,25 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
 
+### Área de trabalho carregada.
+
+![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/2e509e39c9/desktop.png)
+
+
+### Navegador carregado
+
+O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
+
+![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
+
+
+### Problema com a internet
+
+Caso a internet não esteja funcionando será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível uma rede sem fio, neste caso ela deverá ser configurada manualmente.
+
+![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
+
+
 Opções adicionais
 -----------------
 
@@ -42,23 +61,8 @@ A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a t
 
 ### Verificando a integridade do CD
 
-No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD. Após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erro relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
+No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD, com o *hash MD5* calculado naquele momento, após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erros relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
 
 ![cd_check_errors](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c641acbe10/cd_check_errors.png)
-
-
-Área de trabalho carregada.
-
-![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/2e509e39c9/desktop.png)
-
-
-O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
-
-![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
-
-
-Caso a internet não esteja funcionando será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível uma rede sem fio, neste caso ela deverá ser configurada manualmente.
-
-![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
 
 

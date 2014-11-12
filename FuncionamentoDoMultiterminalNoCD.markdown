@@ -42,9 +42,7 @@ A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a t
 
 ### Verificando a integridade do CD
 
-No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD. Após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo.
-
-Tela da verificação de erros no CD (as mensagens são exibidas em inglês atualmente e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erro nessa verificação quando ela é realizada em um *pendrive*.
+No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD. Após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erro relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
 
 ![cd_check_errors](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c641acbe10/cd_check_errors.png)
 

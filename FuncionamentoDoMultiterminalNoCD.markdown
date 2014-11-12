@@ -9,6 +9,10 @@ Esta segunda opção foi adicionada pois o primeiro Xorg que era inicializado, �
 
 ![boot_menu1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/bf4ba274c0/boot_menu1.png)
 
+
+Comportamento do Multiterminal
+------------------------------
+
 O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em um computador multiterminal compatível, é o seguinte:
 
 1. Após selecionar no menu de inicialização a opção que tem **[multiterminal 1]** o sistema começará a carregar;
@@ -26,15 +30,19 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
 
-Selecionar a opção [Multiterminal 1]
+Opções adicionais
+-----------------
 
-![boot_menu2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/6d8aa2c9bd/boot_menu2.png)
+### Ajuda no menu de inicialização
 
-
-Ajuda exibida no menu de inicialização ao pressionar a tecla *F1*.
+A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a tecla *F1*.
 
 ![boot_menu3](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/a8b176819e/boot_menu3.png)
 
+
+### Verificando a integridade do CD
+
+No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD. Após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo.
 
 Tela da verificação de erros no CD (as mensagens são exibidas em inglês atualmente e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erro nessa verificação quando ela é realizada em um *pendrive*.
 

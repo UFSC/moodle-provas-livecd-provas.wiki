@@ -44,7 +44,7 @@ O navegador *Mozilla Firefox* é carregado automaticamente quando a área de tra
 
 ### Problema com a internet
 
-Caso a internet não esteja funcionando será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível uma rede sem fio, neste caso ela deverá ser configurada manualmente.
+Caso a internet não esteja funcionando, será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível conexão via rede sem fio, neste caso ela deverá ser configurada manualmente clicando com o botão esquerdo no ícone de rede (aquele em forma de *leque*) do lado do relógio do sistema.
 
 ![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
 

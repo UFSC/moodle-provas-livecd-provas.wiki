@@ -6,11 +6,13 @@ LiveCD do Moodle Provas
 
 [Descrição dos pacotes Debian](PacotesDebian)
 
+[Menu de inicialização](MenuDeBoot)
+
 [Suporte a Multiterminal](SuporteMultiterminal)
 
 [Restrições de segurança](RestricoesDeSeguranca)
 
-[Configuração do Menu de Boot](ConfiguracaoMenuDeBoot)
+[Configuração do Menu de inicialização](ConfiguracaoMenuDeBoot)
 
 [Configuração do ambiente gráfico LXDE](ConfiguracaoLXDE)
 

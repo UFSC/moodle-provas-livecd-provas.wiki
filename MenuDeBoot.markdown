@@ -6,7 +6,7 @@ O menu de inicialização é exibido no momento do *boot* do computador, ele exi
 Opções padrão
 -------------
 
-Na tela abaixo são exibidas as opções padrão do LiveCD (novembro de 2014).
+Na tela abaixo são exibidas as opções padrão do LiveCD (novembro de 2014). As opções padrão são aquelas disponíveis para o usuário final, pois há outras opções que podem ser ativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
 
 ![boot_menu1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/bf4ba274c0/boot_menu1.png)
 
@@ -49,5 +49,43 @@ A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a t
 No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD, com o *hash MD5* calculado naquele momento, após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erros relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
 
 ![cd_check_errors](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c641acbe10/cd_check_errors.png)
+
+
+Opções do Administrador
+-----------------------
+
+As opções do administrador, são aquelas que a pessoa responsável pela geração do LiveCD pode ativar ou desativar no arquivo *config/livecd_provas.conf*, atualmente existem quatro opções, que são as seguintes:
+
+* enable_admin_access (Valor padrão: *no*)
+* enable_send_logs (Valor padrão: *no*)
+* enable_multiseat (Valor padrão: *yes*)
+* enable_memtest (Valor padrão: *no*)
+
+Um menu de inicialização com todas essas opções ativadas, ficaria similar ao desta imagem:
+
+
+![boot_menu4](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/43eab56c27/boot_menu4.png)
+
+
+### enable_admin_access
+
+Possui dois parâmetros adicionais que são utilizados quando ela está ativada:
+
+```
+admin_user='provas'
+admin_password='XXXXXXX'
+```
+
+
+### enable_send_logs
+
+
+
+### enable_multiseat
+
+
+
+### enable_memtest
+
 
 

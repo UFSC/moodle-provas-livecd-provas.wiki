@@ -48,3 +48,9 @@ O navegador *Mozilla Firefox* é carregado automaticamente quando a área de tra
 
 ![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
 
+
+Caso a internet não esteja funcionando será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível uma rede sem fio, neste caso ela deverá ser configurada manualmente.
+
+![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
+
+

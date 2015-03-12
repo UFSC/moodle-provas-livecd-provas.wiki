@@ -8,7 +8,7 @@ As configurações abaixo foram atualizadas e testadas com o Firefox 36.0 e Ubun
 /etc/firefox/syspref.js
 -----------------------
 
-Este arquivo aplica várias restrições e alguns ajustes de execução, além de definir o nome do arquivo de *autoconfig*. A variável `%homepage%` é alterada através de scripts.
+Este arquivo aplica várias restrições e alguns ajustes de execução, além de definir o nome do arquivo de *autoconfig*. A página inicial do navegador é alterada através de scripts.
 
 Conteúdo completo do arquivo:
 

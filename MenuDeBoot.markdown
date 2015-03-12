@@ -6,7 +6,7 @@ O menu de inicialização é exibido no momento do *boot* do computador, ele exi
 Opções padrão
 -------------
 
-Na tela abaixo são exibidas as opções padrão do LiveCD (novembro de 2014). As opções padrão são aquelas disponíveis para o usuário final, pois há outras opções que podem ser ativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
+Na tela abaixo são exibidas as opções padrão do LiveCD (março de 2015). As opções padrão são aquelas disponíveis para o usuário final, pois há outras opções que podem ser ativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
 
 ![menu_boot1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/ecc2d2b8b1/menu_boot1.png)
 

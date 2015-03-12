@@ -46,9 +46,16 @@ Opções adicionais
 
 ### Ajuda no menu de inicialização
 
-A seguinte tela de ajuda é exibida no menu de inicialização ao pressionar a tecla *F1*.
+A ajuda é composta por duas telas, acessíveis através da tecla *F1* e *F2*, na ajuda são descritas as opções do menu de inicialização e algumas informações adicionais.
 
-![boot_menu3](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/a8b176819e/boot_menu3.png)
+Tela de ajuda exibida ao pressionar a tecla F1:
+
+![menu_boot_f1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/e1789bcf8e/menu_boot_f1.png)
+
+
+Tela de ajuda exibida ao pressionar a tecla F2:
+
+![menu_boot_f2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c2089c352b/menu_boot_f2.png)
 
 
 ### Verificando a integridade do CD

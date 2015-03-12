@@ -24,21 +24,28 @@ Descrição das opções padrão
 
 ### Área de trabalho carregada.
 
-![desktop](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/2e509e39c9/desktop.png)
+Logo que o sistema inicia:
+
+![desktop_1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/88f984ed90/desktop_1.png)
+
+
+Após carregar os dados de configuração do servidor remoto:
+
+![desktop_2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/9f8a8a5533/desktop_2.png)
 
 
 ### Navegador carregado
 
 O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
 
-![navegador_provas](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5cbbc691ec/navegador_provas.png)
+![desktop_3](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/9a0b335553/desktop_3.png)
 
 
 ### Problema com a internet
 
 Caso a internet não esteja funcionando, será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível conexão via rede sem fio, neste caso ela deverá ser configurada manualmente clicando com o botão esquerdo no ícone de rede (aquele em forma de *leque*) do lado do relógio do sistema.
 
-![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
+![desktop_no_network](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/0cf3166540/desktop_no_network.png)
 
 
 Opções adicionais
@@ -111,4 +118,3 @@ Esta opção ativa o suporte a multiterminais no menu de inicialização. Se ela
 Esta opção ativa o [memtest86+](http://www.memtest.org) no menu de inicialização, através da opção **Verificar a memória do computador**.
 
 O *memtest86+* é um pequeno utilitário para teste da memória RAM do computador, ele identifica quando a memória RAM do computador apresenta defeitos que causam o corrompimento dos dados, o que pode provocar erros aleatórios no sistema.
-

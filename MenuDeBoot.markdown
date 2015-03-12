@@ -8,7 +8,14 @@ Opções padrão
 
 Na tela abaixo são exibidas as opções padrão do LiveCD (março de 2015). As opções padrão são aquelas disponíveis para o usuário final, pois há outras opções que podem ser ativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
 
+Tela principal:
+
 ![menu_boot1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/ecc2d2b8b1/menu_boot1.png)
+
+
+[+] Opções de diagnóstico:
+
+![menu_boot_diagnostic](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/64c324cc6b/menu_boot_diagnostic.png)
 
 
 Descrição das opções padrão
@@ -97,3 +104,4 @@ Esta opção ativa o suporte a multiterminais no menu de inicialização. Se ela
 Esta opção ativa o [memtest86+](http://www.memtest.org) no menu de inicialização, através da opção **Verificar a memória do computador**.
 
 O *memtest86+* é um pequeno utilitário para teste da memória RAM do computador, ele identifica quando a memória RAM do computador apresenta defeitos que causam o corrompimento dos dados, o que pode provocar erros aleatórios no sistema.
+

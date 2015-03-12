@@ -3,7 +3,7 @@ Configuração do Navegador Mozilla Firefox
 
 Esta página descreve as configurações necessárias para deixar o navegador *Mozilla Firefox* o mais restrito possível, e sem qualquer menu acessível.
 
-As configurações abaixo foram atualizadas e testadas com o Firefox 29.0 e Ubuntu 12.04 LTS (as configurações da interface mudaram a partir da versão 29.0, portanto elas não servem para as versões anteriores).
+As configurações abaixo foram atualizadas e testadas com o Firefox 36.0 e Ubuntu 12.04 LTS (as configurações da interface mudaram a partir da versão 29.0, portanto elas não servem para as versões anteriores).
 
 /etc/firefox/syspref.js
 -----------------------
@@ -27,8 +27,8 @@ lockPref("browser.rights.3.shown", true);
 // Desativa a restauração das abas abertas em caso de crash
 lockPref("browser.sessionstore.resume_from_crash", false);
 
-// Página inicial, o valor %homepage% deve ser alterado via script
-lockPref("browser.startup.homepage", "%homepage%");
+// Página inicial, o valor "about:blank" deve ser alterado via script
+lockPref("browser.startup.homepage", "about:blank");
 
 // Não redireciona para a página definida em homepage override URL
 lockPref("browser.startup.homepage_override.mstone", "ignore");
@@ -39,7 +39,7 @@ lockPref("browser.startup.page", 1);
 // Seleciona a URL da barra de endereços ao ser clicada
 lockPref("browser.urlbar.clickSelectsAll", true);
 
-// Desativa o Health Report
+// Desativa o Healt Report
 lockPref("datareporting.healthreport.service.enabled", false);
 lockPref("datareporting.healthreport.service.firstRun", false);
 lockPref("datareporting.healthreport.uploadEnabled", false);
@@ -49,6 +49,9 @@ lockPref("general.config.filename", "firefox.cfg");
 
 // Opção necessária se este arquivo não for codificado com ROT-13
 lockPref("general.config.obscure_value", 0);
+
+// Desativa o "Hello", que foi adicionado no Firefox 35.0 (App de chamadas de áudio e vídeo)
+lockPref("loop.enabled", false);
 
 // Configura o proxy com a opção "Sem proxy"
 lockPref("network.proxy.type", 0);
@@ -87,7 +90,7 @@ override chrome://mozapps/content/extensions/extensions.xul data:text/html,Disab
 /usr/lib/firefox/firefox.cfg
 ----------------------------
 
-Este é o arquivo de *autoconfig*, ele contém código *javascript* que é executado como se fosse uma extensão do firefox, o código injeta dois parâmetros (MOODLE-PROVAS-VERSION e MOODLE-PROVAS-IP) no cabeçalho HTTP que é enviado ao site de provas do Moodle, o valor desses parâmetros (`%provas_version%` e `%local_ip%` / `%local_netmask%`) e a url do servidor de provas (`%provas_host%`), são alterados através de scripts, antes do firefox ser aberto, pois este arquivo é lido na inicialização do navegador.
+Este é o arquivo de *autoconfig*, ele contém código *javascript* que é executado como se fosse uma extensão do firefox, o código injeta três parâmetros (MOODLE-PROVAS-VERSION, MOODLE-PROVAS-IP e MOODLE-PROVAS-NETWORK) no cabeçalho HTTP que é enviado a qualquer site (apenas o site do Moodle Provas deve ser acessado pelo LiveCD), o valor desses parâmetros (`%livecd_version%`, `%livecd_local_ip%` e `%livecd_local_network%`), são alterados através de scripts, antes do firefox ser aberto, pois este arquivo é lido na inicialização do navegador.
 
 Criar este arquivo com o seguinte conteúdo:
 
@@ -97,11 +100,11 @@ Criar este arquivo com o seguinte conteúdo:
 Components.classes["@mozilla.org/observer-service;1"].getService(Components.interfaces.nsIObserverService ).addObserver({
     observe : function(subject, topic, data) {
         var channel = subject.QueryInterface(Components.interfaces.nsIHttpChannel);
-        if ( /%provas_host%/.test(channel.originalURI.host)) {
-            channel.setRequestHeader("MOODLE-PROVAS-VERSION", "%provas_version%", false);
-            channel.setRequestHeader("MOODLE-PROVAS-IP", "%local_ip%/%local_netmask%", false);
-        }
-    }
+
+        channel.setRequestHeader("MOODLE-PROVAS-VERSION", "%livecd_version%", false);
+        channel.setRequestHeader("MOODLE-PROVAS-IP", "%livecd_local_ip%", false);
+        channel.setRequestHeader("MOODLE-PROVAS-NETWORK", "%livecd_local_network%", false);
+    }   
 },"http-on-modify-request",false);
 ```
 
@@ -113,7 +116,7 @@ Neste arquivo configuramos a interface do navegador, desativando menus e barras 
 
 Para testar essas opções em um *profile* alternativo, basta iniciar o Firefox com outro profile: `$ firefox -no-remote -P <nome_profile>` (criar um *profile* na janela que abrirá caso ele não exista), copiar este arquivo para o diretório correto (dentro do perfil criado, no subdiretório *chrome*) e executar novamente o Firefox.
 
-Sempre que o Firefox sofrer alguma atualização em sua interface, que adicione algum novo botão ou menu desnecessário, será necessário descobrir a id ou a classe CSS deste objeto para poder desativá-lo no arquivo *userChrome.css*, pode-se utilizar a função *Inspecionar* que agora vem com a *Barra do Desenvolvedor* no Firefox por padrão, basta abrir uma aba e acessar o seguinte endereço *chrome://browser/content/browser.xul*, em seguida ative a função *Inspecionar* pressionando a tecla *F12* e clicando na aba *Inspecionar* (utilize o botão *Selecionar um elemento da página* para inspecionar cada elemento da interface que abriu como um site).
+Sempre que o Firefox sofrer alguma atualização em sua interface, que adicione algum novo botão ou menu desnecessário, será necessário descobrir a id ou a classe CSS deste objeto para poder desativá-lo no arquivo *userChrome.css*, pode-se utilizar a função *Inspecionar* que agora vem com a *Barra do Desenvolvedor* no Firefox por padrão, basta abrir uma aba e acessar o seguinte endereço *chrome://browser/content/browser.xul*, em seguida ative a função *Inspecionar* pressionando a tecla *F12* e clique na aba *Inspecionar* (utilize o botão *Selecionar um elemento da página* para inspecionar cada elemento da interface que abriu como um site).
 
 Conteúdo completo do arquivo:
 
@@ -136,34 +139,6 @@ Conteúdo completo do arquivo:
 #nav-bar #home-button,
 #nav-bar #bookmarks-menu-button,
 #nav-bar #PanelUI-menu-button
-    { display: none !important; }
-```
-
-
-Versão antiga:
-
-```
-/* Versão compatível com os Firefoxs anteriores ao 29.0 */
-
-/* Remove completamente a barra de menus e o botão do menu reduzido caso
- * o menu normal esteja desativado. */
-#toolbar-menubar,
-#appmenu-toolbar-button
-    { display: none !important; }
-
-/* Desativa o menu contextual da barra de ferramentas, pois através dele é
- * possível ativar a barra de menus novamente */
-#toolbar-context-menu
-    { display: none !important; }
-
-/* Desativa a barra de busca (Google e cia) */
-#search-container,
-#searchbar
-    { display: none !important; }
-
-/* Desativa o botão de download e de home da barra de botões */
-#nav-bar #downloads-button,
-#nav-bar #home-button
     { display: none !important; }
 ```
 

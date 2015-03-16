@@ -27,4 +27,6 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 
 [Restrições de segurança](RestricoesDeSeguranca)
 
+[Sistema de configuração online](SistemaDeConfiguracaoOnline)
+
 [Suporte a Multiterminal](SuporteMultiterminal)

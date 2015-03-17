@@ -3,6 +3,8 @@ Sistema de Configuração Online
 
 O sistema de configuração online permite que algumas variáveis do LiveCD de Provas sejam definidas através de um arquivo *JSON*, que deve ser mantido em um servidor web HTTPS (sem autenticação), este arquivo será carregado pelo LiveCD a partir do servidor remoto quando a  sessão do usuário iniciar. A estrutura deste arquivo *JSON* permite a configuração de múltiplas instituições, isto significa que o mesmo LiveCD pode ser utilizado em instituições diferentes, desde que o arquivo *JSON* seja configurado com os dados de cada uma destas instituições, assim quando o sistema do LiveCD carregar, será exibida uma tela com as instituições cadastradas e o usuário poderá selecionar a instituição desejada, após selecioná-la, o sistema será configurado com os valores definidos para aquela instituição.
 
+OBS: Este recurso foi adicionado na versão 3.1 do LiveCD de Provas em março de 2015.
+
 
 Funcionamento
 -------------
@@ -74,7 +76,3 @@ log_script_token="f0a320fd52383c42649d48ea545915a9"
 log_script_url="https://wwwexe.inf.ufsc.br/~juliao/provas_receive_logs.php"
 log_system_files="/etc/X11/xorg* /var/log/*"
 ```
-
-
-
-OBS: Este recurso foi adicionado na versão 3.1 do LiveCD de Provas em março de 2015.

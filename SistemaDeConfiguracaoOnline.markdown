@@ -50,7 +50,7 @@ O arquivo *JSON* pode ser nomeado como for desejado, pois sua URL completa é de
   * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curinga '*' é permitido, por exemplo: '/var/log/*'.
 
 
-**Modelo do arquivo de configuração *JSON*:**
+**Modelo do arquivo de configuração *JSON* (Também disponível em *extra/online-config/modelo_config.json*):**
 
 ```
 {
@@ -101,7 +101,7 @@ Este arquivo é gerado dinamicamente a partir dos dados lidos do arquivo *JSON* 
 Caso o LiveCD seja gerado com este arquivo dentro, o sistema não carregará o arquivo *JSON* remoto e utilizará as configurações definidas no arquivo que está no LiveCD. Veja a seção "Desativando o Recurso de Configuração Online" para mais explicações.
 
 
-**Modelo do arquivo *moodle_provas_online.conf* gerado:**
+**Modelo do arquivo *moodle_provas_online.conf* gerado (Também disponível em *config/moodle_provas_online.conf*):**
 
 ```
 #!/bin/bash

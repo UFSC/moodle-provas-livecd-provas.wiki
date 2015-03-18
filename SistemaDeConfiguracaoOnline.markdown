@@ -17,6 +17,30 @@ O programa */opt/provas/online_update.py* é disparado pelo script */opt/provas/
 A Estrutura do Arquivo de Configuração JSON
 -------------------------------------------
 
+**Descrição das seções e dos parâmetros:**
+
+* *online_config_version*
+* *livecd_minimum_version*
+* *require_load_confirmation*
+**mainstream_log_server_settings**
+* *log_script_url*
+* *log_script_token*
+* *log_system_files*
+**institutions**
+* *institution_name*
+* *institution_moodle_support_email*
+* *moodle_provas_url*
+* *moodle_provas_receive_data_path*
+* *allowed_tcp_out_ipv4*
+* *allowed_tcp_out_ipv6*
+* *ntp_servers*
+* *show_institution_name_in_desktop*
+* *custom_log_server_settings*
+
+
+
+Modelo de configuração versão 1.1:
+
 ```
 {
   "online_config_version":"1.1",

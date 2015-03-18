@@ -61,9 +61,9 @@ A Estrutura do Arquivo de Configuração JSON
 O Arquivo /opt/provas/moodle_provas_online.conf
 -----------------------------------------------
 
-Este arquivo é gerado dinamicamente a partir dos dados lidos do arquivo *JSON* remoto e da instituição selecionada pelo usuário (caso exista mais de uma). Após ele ser gerado, ele será carregado pelo script */opt/provas/start_user_apps.sh*, que fará as configurações do sistema com os dados lidos.
+Este arquivo é gerado dinamicamente a partir dos dados lidos do arquivo *JSON* de um remoto e da instituição selecionada pelo usuário (caso exista mais de uma). Após ser gerado, ele será carregado pelo script */opt/provas/start_user_apps.sh*, que fará as configurações do sistema com os dados lidos.
 
-Caso o LiveCD seja gerado com este arquivo dentro, o sistema não carregará o arquivo *JSON* remoto e utilizará as configurações definidas no arquivo que está no LiveCD. Veja a seção "Desativando o Recurso de Configuração Online".
+Caso o LiveCD seja gerado com este arquivo dentro, o sistema não carregará o arquivo *JSON* remoto e utilizará as configurações definidas no arquivo que está no LiveCD. Veja a seção "Desativando o Recurso de Configuração Online" para mais explicações.
 
 ```
 #!/bin/bash

@@ -45,7 +45,7 @@ A Estrutura do Arquivo de Configuração JSON
   * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curinga '*' é permitido, por exemplo: '/var/log/*'.
 
 
-Modelo de configuração versão 1.1:
+**Modelo de configuração versão 1.1:**
 
 ```
 {

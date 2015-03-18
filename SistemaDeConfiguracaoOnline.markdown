@@ -61,6 +61,10 @@ A Estrutura do Arquivo de Configuração JSON
 O Arquivo /opt/provas/moodle_provas_online.conf
 -----------------------------------------------
 
+Este arquivo é gerado dinamicamente a partir dos dados lidos do arquivo *JSON* remoto e da instituição selecionada pelo usuário (caso exista mais de uma). Após ele ser gerado, ele será carregado pelo script */opt/provas/start_user_apps.sh*, que fará as configurações do sistema com os dados lidos.
+
+Caso o LiveCD seja gerado com este arquivo dentro, o sistema não carregará o arquivo *JSON* remoto e utilizará as configurações definidas no arquivo que está no LiveCD. Veja a seção "Desativando o Recurso de Configuração Online".
+
 ```
 #!/bin/bash
 
@@ -76,3 +80,12 @@ log_script_token="f0a320fd52383c42649d48ea545915a9"
 log_script_url="https://wwwexe.inf.ufsc.br/~juliao/provas_receive_logs.php"
 log_system_files="/etc/X11/xorg* /var/log/*"
 ```
+
+
+Desativando o Recurso de Configuração Online
+--------------------------------------------
+
+Desativar a configuração online, significa que o sistema do LiveCD não tentará obter o arquivo *JSON* de um servidor remoto, porém para que o LiveCD funcione plenamente, ele precisa do arquivo que seria gerado a partir do arquivo *JSON*, que é o arquivo */opt/provas/moodle_provas_online.conf*, dessa forma, este recurso só pode ser desativado se o LiveCD for gerado com o arquivo */opt/provas/moodle_provas_online.conf* internamente, configurado com os valores corretos para a instituição que gerou o LiveCD.
+
+O sistema de geração da ISO do LiveCD possui o parâmetro *enable_hardcoded_online_config* no arquivo *config/livecd_provas.conf*. Quando este parâmetro é ativado com o valor 'yes', o sistema gerará o pacote de configuração do LiveCD (*moodle-provas-config*) com uma cópia do arquivo *moodle_provas_online.conf* (que deve estar devidamente configurado e presente no diretório *config/*). Assim a ISO final gerada conterá uma cópia do arquivo */opt/provas/moodle_provas_online.conf*.
+

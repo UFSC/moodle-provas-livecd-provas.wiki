@@ -27,8 +27,8 @@ A Estrutura do Arquivo de Configuração JSON
 * *log_script_token* - Token de autenticação do scripts.
 * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
 * **institutions** - Seção que contém um *array* com as instituições cadastradas.
-* *institution_name* - Nome da instituição.
-* *institution_moodle_support_email* - Endereço de e-mail do suporte ao Moodle da instituição.
+..*institution_name* - Nome da instituição.
+..*institution_moodle_support_email* - Endereço de e-mail do suporte ao Moodle da instituição.
 * *moodle_provas_url* - URL do site do Moodle Provas.
 * *moodle_provas_receive_data_path* - Caminho para o script do bloco exam-authorization, responsável por receber os dados enviados pelo script executado pelo *cron* no LiveCD.
 * *allowed_tcp_out_ipv4* - Lista de endereços IPv4 e porta que devem ser liberados no firewall, cada item tem o formato: IPV4#PORTA, cada item deve ser separado com um espaço simples.

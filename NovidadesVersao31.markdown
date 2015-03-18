@@ -1,7 +1,7 @@
 Novidades na versão 3.1 - Março de 2015
 =======================
 
-- Foi adicionado o programa /opt/provas/online_update.py ao pacote moodle-provas, ele é responsável por obter um arquivo JSON com algumas configurações durante a inicialização da sessão do usuário, como a página inicial do Moodle Provas e os IPs que devem ser liberados no firewall. Este recurso pode ser desativado pela opção enable_hardcoded_online_config do config/livecd_provas.conf, ao ativar esta opção você deverá configurar o arquivo config/moodle_provas_online.conf , pois ele será adicionado ao LiveCD com as configurações necessárias.
+- Foi adicionado o programa /opt/provas/online_update.py ao pacote moodle-provas, ele é responsável por obter um arquivo JSON com algumas configurações durante a inicialização da sessão do usuário, como a página inicial do Moodle Provas e os IPs que devem ser liberados no firewall. Este recurso pode ser desativado pela opção enable_hardcoded_online_config do config/livecd_provas.conf, ao ativar esta opção você deverá configurar o arquivo config/moodle_provas_online.conf , pois ele será adicionado ao LiveCD com as configurações necessárias. Detalhes na página [Sistema de configuração online](SistemaDeConfiguracaoOnline).
 - O programa /opt/provas/online_update.py suporta múltiplas instituições, se mais de uma estiver presente no arquivo JSON, será exibida uma tela para que o usuário selecione a sua instituição.
 - O modelo do arquivo JSON está no diretório extra/online-config/modelo_config.json
 - As opções de configuração da máquina virtual de testes (Opção 11 do menu de geração da ISO), foram movidas para o arquivo de configuração global config/livecd_provas.conf

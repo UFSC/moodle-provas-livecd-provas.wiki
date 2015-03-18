@@ -5,8 +5,8 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 
 
 **Sistema de Geração da ISO do LiveCD**
+* [Arquivos de Configuração (Diretório config/](ArquivosDeConfiguracao)
 * [Geração automatizada de uma nova ISO do LiveCD](GeracaoAutomatizadaDoLiveCD)
-* [Arquivos de Configuração (Diretório *config/*](ArquivosDeConfiguracao)
 
 **Informações Gerais**
 * [Novidades na versão 3.1 - Março de 2015](NovidadesVersao31)

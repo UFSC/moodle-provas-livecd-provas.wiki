@@ -3,8 +3,6 @@ Sistema de Geração da ISO do LiveCD de Provas
 
 Esta página contém a documentação do Sistema de Geração da ISO do LiveCD de Provas, bem como a documentação das diversas configurações internas, de programas e recursos do sistema.
 
-[Novidades na versão 3.1 - Março de 2015](NovidadesVersao31)
-
 
 **Sistema de Geração da ISO do LiveCD**
 
@@ -12,6 +10,8 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 
 
 **Informações Gerais**
+
+[Novidades na versão 3.1 - Março de 2015](NovidadesVersao31)
 
 [Restrições de segurança](RestricoesDeSeguranca)
 

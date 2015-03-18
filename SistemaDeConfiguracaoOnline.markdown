@@ -19,26 +19,28 @@ A Estrutura do Arquivo de Configuração JSON
 
 **Descrição das seções e dos parâmetros:**
 
-*online_config_version* - Este parâmetro serve apenas para informar a versão da estrutura do arquivo JSON, ela não é verificada pelo sistema do LiveCD. A versão deve ser atualizada caso a estrutura do arquivo JSON mude.
+**online_config_version** - Este parâmetro serve apenas para informar a versão da estrutura do arquivo JSON, ela não é verificada pelo sistema do LiveCD. A versão deve ser atualizada caso a estrutura do arquivo JSON mude.
 
-*livecd_minimum_version* - Versão mínima do LiveCD que pode ser utilizada, se o usuário utilizar uma versão inferior à definida aqui, ele receberá uma mensagem de erro dizendo que o LiveCD não é mais suportado. Este recurso só funciona a partir do LiveCD versão 3.1.
+**livecd_minimum_version** - Versão mínima do LiveCD que pode ser utilizada, se o usuário utilizar uma versão inferior à definida aqui, ele receberá uma mensagem de erro dizendo que o LiveCD não é mais suportado. Este recurso só funciona a partir do LiveCD versão 3.1.
 
-*require_load_confirmation* - Valores válidos: yes/no - Exibirá uma mensagem para o usuário, solicitando a confirmação da instituição selecionada na lista quando estiver definido como 'yes'.
+**require_load_confirmation** - Valores válidos: yes/no - Exibirá uma mensagem para o usuário, solicitando a confirmação da instituição selecionada na lista quando estiver definido como 'yes'.
 
 **mainstream_log_server_settings** - Seção com os parâmetros do servidor principal, responsável por receber os "arquivos de log" (Arquivo com dados coletados de um computador onde o LiveCD foi executado com a opção de "enviar logs para diagnóstico" selecionada).
   * *log_script_url* - URL do script que receberá o arquivo.
   * *log_script_token* - Token de autenticação do scripts.
   * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
-* **institutions** - Seção que contém um *array* com as instituições cadastradas.
-  * *institution_name* - Nome da instituição.
-  * *institution_moodle_support_email* - Endereço de e-mail do suporte ao Moodle da instituição.
-  * *moodle_provas_url* - URL do site do Moodle Provas.
-  * *moodle_provas_receive_data_path* - Caminho para o script do bloco exam-authorization, responsável por receber os dados enviados pelo script executado pelo *cron* no LiveCD.
-  * *allowed_tcp_out_ipv4* - Lista de endereços IPv4 e porta que devem ser liberados no firewall, cada item tem o formato: IPV4#PORTA, cada item deve ser separado com um espaço simples.
-  * *allowed_tcp_out_ipv6* - Lista de endereços IPv6 e porta que devem ser liberados no firewall, cada item tem o formato: IPV6#PORTA, cada item deve ser separado com um espaço simples.
-  * *ntp_servers* - Lista de servidores NTP, separados por espaço simples. Serão utilizados pelo LiveCD para atualizar a data e hora do computador.
-  * *show_institution_name_in_desktop* - Valores válidos: yes/no - Exibirá o nome da instituição no desktop quando estiver definido como 'yes'.
-**custom_log_server_settings**
+
+**institutions** - Seção que contém um *array* com as instituições cadastradas.
+
+* *institution_name* - Nome da instituição.
+* *institution_moodle_support_email* - Endereço de e-mail do suporte ao Moodle da instituição.
+* *moodle_provas_url* - URL do site do Moodle Provas.
+* *moodle_provas_receive_data_path* - Caminho para o script do bloco exam-authorization, responsável por receber os dados enviados pelo script executado pelo *cron* no LiveCD.
+* *allowed_tcp_out_ipv4* - Lista de endereços IPv4 e porta que devem ser liberados no firewall, cada item tem o formato: IPV4#PORTA, cada item deve ser separado com um espaço simples.
+* *allowed_tcp_out_ipv6* - Lista de endereços IPv6 e porta que devem ser liberados no firewall, cada item tem o formato: IPV6#PORTA, cada item deve ser separado com um espaço simples.
+* *ntp_servers* - Lista de servidores NTP, separados por espaço simples. Serão utilizados pelo LiveCD para atualizar a data e hora do computador.
+* *show_institution_name_in_desktop* - Valores válidos: yes/no - Exibirá o nome da instituição no desktop quando estiver definido como 'yes'.
+* **custom_log_server_settings**
   * *log_script_url* - URL do script que receberá o arquivo.
   * *log_script_token* - Token de autenticação do scripts.
   * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.

@@ -11,11 +11,16 @@ Funcionamento
 
 O sistema é formado pelo arquivo de configuração citado, no formato *JSON* e um programa escrito em Python3, que fica dentro do LiveCD em */opt/provas/online_update.py*.
 
-O programa */opt/provas/online_update.py* é disparado pelo script */opt/provas/start_user_apps.sh* após ele verificar que a conexão com a internet já está funcionando e também verificar se no LiveCD não existe o arquivo */opt/provas/moodle_provas_online.conf*, então este programa fará uma requisição do arquivo JSON ao servidor remoto, definido pela variável *$livecd_online_config_url* no arquivo */opt/provas/moodle_provas.conf*.
+O programa */opt/provas/online_update.py* é disparado pelo script */opt/provas/start_user_apps.sh* após ele verificar que a conexão com a internet já está funcionando e também verificar se no LiveCD não existe o arquivo */opt/provas/moodle_provas_online.conf*, então este programa fará uma requisição do arquivo JSON ao servidor remoto, definido pela variável *$livecd_online_config_url* no arquivo */opt/provas/moodle_provas.conf* (*config/moodle_provas.conf* no sistema de geração da ISO).
+
+Caso o arquivo *JSON* recebido contenha mais de uma instituição, uma tela com a lista das instituições encontradas será exibida para o usuário, para que ele selecione a que deseja utilizar, após ele selecionar e prosseguir, o ambiente será configurado com o valor das variáveis associados àquela instituição. Se existir apenas uma instituição no arquivo *JSON*, ela será carregada sem exibir qualquer tela.
 
 
 A Estrutura do Arquivo de Configuração JSON
 -------------------------------------------
+
+O arquivo *JSON* pode ser nomeado como for desejado, pois sua URL completa é definida no arquivo de configuração do LiveCD em */opt/provas/moodle_provas.conf* (*config/moodle_provas.conf* no sistema de geração da ISO), através da variável *$livecd_online_config_url*. O principal requerimento desta parte, é que o arquivo *JSON* seja hospedado em um servidor web com HTTPS ativado e que não haja autenticação forçada no diretório onde ele ficará (basta testar se você consegue acessar o arquivo diretamente pela URL).
+
 
 **Descrição das seções e dos parâmetros:**
 
@@ -45,7 +50,7 @@ A Estrutura do Arquivo de Configuração JSON
   * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curinga '*' é permitido, por exemplo: '/var/log/*'.
 
 
-**Modelo de configuração versão 1.1:**
+**Modelo do arquivo de configuração *JSON*:**
 
 ```
 {
@@ -94,6 +99,9 @@ O Arquivo /opt/provas/moodle_provas_online.conf
 Este arquivo é gerado dinamicamente a partir dos dados lidos do arquivo *JSON* de um remoto e da instituição selecionada pelo usuário (caso exista mais de uma). Após ser gerado, ele será carregado pelo script */opt/provas/start_user_apps.sh*, que fará as configurações do sistema com os dados lidos.
 
 Caso o LiveCD seja gerado com este arquivo dentro, o sistema não carregará o arquivo *JSON* remoto e utilizará as configurações definidas no arquivo que está no LiveCD. Veja a seção "Desativando o Recurso de Configuração Online" para mais explicações.
+
+
+**Modelo do arquivo *moodle_provas_online.conf* gerado:**
 
 ```
 #!/bin/bash

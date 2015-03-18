@@ -23,9 +23,9 @@ A Estrutura do Arquivo de Configuração JSON
 * *livecd_minimum_version* - Versão mínima do LiveCD que pode ser utilizada, se o usuário utilizar uma versão inferior à definida aqui, ele receberá uma mensagem de erro dizendo que o LiveCD não é mais suportado. Este recurso só funciona a partir do LiveCD versão 3.1.
 * *require_load_confirmation* - Valores válidos: yes/no - Exibirá uma mensagem para o usuário, solicitando a confirmação da instituição selecionada na lista quando estiver definido como 'yes'.
 * **mainstream_log_server_settings** - Seção com os parâmetros do servidor principal, responsável por receber os "arquivos de log" (Arquivo com dados coletados de um computador onde o LiveCD foi executado com a opção de "enviar logs para diagnóstico" selecionada).
-* *log_script_url* - URL do script que receberá o arquivo.
-* *log_script_token* - Token de autenticação do scripts.
-* *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
+  * *log_script_url* - URL do script que receberá o arquivo.
+  * *log_script_token* - Token de autenticação do scripts.
+  * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
 * **institutions** - Seção que contém um *array* com as instituições cadastradas.
   * *institution_name* - Nome da instituição.
   * *institution_moodle_support_email* - Endereço de e-mail do suporte ao Moodle da instituição.
@@ -35,10 +35,10 @@ A Estrutura do Arquivo de Configuração JSON
   * *allowed_tcp_out_ipv6* - Lista de endereços IPv6 e porta que devem ser liberados no firewall, cada item tem o formato: IPV6#PORTA, cada item deve ser separado com um espaço simples.
   * *ntp_servers* - Lista de servidores NTP, separados por espaço simples. Serão utilizados pelo LiveCD para atualizar a data e hora do computador.
   * *show_institution_name_in_desktop* - Valores válidos: yes/no - Exibirá o nome da instituição no desktop quando estiver definido como 'yes'.
-* **custom_log_server_settings**
-  * *log_script_url* - URL do script que receberá o arquivo.
-  * *log_script_token* - Token de autenticação do scripts.
-  * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
+  * **custom_log_server_settings**
+    * *log_script_url* - URL do script que receberá o arquivo.
+    * *log_script_token* - Token de autenticação do scripts.
+    * *log_system_files* - Lista de arquivos do sistema de arquivos que devem ser copiados também, a lista deve ser separada por espaço simples e o curing '*' é permitido, por exemplo: '/var/log/*'.
 
 
 Modelo de configuração versão 1.1:

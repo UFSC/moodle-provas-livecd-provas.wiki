@@ -15,27 +15,27 @@ Comportamento do Multiterminal
 
 O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em um computador multiterminal compatível, é o seguinte:
 
-1. Após selecionar no menu de inicialização a opção que tem **[multiterminal 1]** o sistema começará a carregar;
+1\. Após selecionar no menu de inicialização a opção que tem **[multiterminal 1]** o sistema começará a carregar;
 
-2. A tela de configuração do teclado aparecerá no **primeiro monitor** (o segundo monitor permanecerá desligado), o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
+2\. A tela de configuração do teclado aparecerá no **primeiro monitor** (o segundo monitor permanecerá desligado), o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
 ![seat1_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/7f329cd5e90b83e693e226c42ab09f98/seat1_keyboard1.png)
 
-3. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
+3\. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
 ![seat1_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/cb6f7ced14bdd32bb260f21f3fffe441/seat1_mouse1.png)
 
-4. Então a área de trabalho do **primeiro monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
+4\. Então a área de trabalho do **primeiro monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
-5. Agora o **segundo monitor** ligará e mostrará a tela de configuração do teclado, o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
+5\. Agora o **segundo monitor** ligará e mostrará a tela de configuração do teclado, o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
 ![seat2_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/15c93b824836a19b57bb166cc3934b18/seat2_keyboard1.png)
 
-6. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
+6\. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
 ![seat2_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/4fa65d01950767998ac49e1914121469/seat2_mouse1.png)
 
-7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
+7\. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
 
 

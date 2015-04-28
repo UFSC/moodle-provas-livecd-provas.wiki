@@ -29,17 +29,14 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 
 7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
+![seat1_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/7f329cd5e90b83e693e226c42ab09f98/seat1_keyboard1.png)
 
 ![seat1_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/cb6f7ced14bdd32bb260f21f3fffe441/seat1_mouse1.png)
 
-
-![seat1_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/7f329cd5e90b83e693e226c42ab09f98/seat1_keyboard1.png)
-
-
 ![seat2_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/15c93b824836a19b57bb166cc3934b18/seat2_keyboard1.png)
 
-
 ![seat2_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/4fa65d01950767998ac49e1914121469/seat2_mouse1.png)
+
 
 ### Área de trabalho carregada.
 

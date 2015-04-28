@@ -1,6 +1,8 @@
 Configuração do Xorg em um Multiterminal com 2 placas de vídeo independentes
 ============================================================================
 
+Esta página contém algumas informações o funcionamento do assistente de configuração do multiterminal no LiveCD, presente no pacote *moodle-multiseat* e que é ativado quando o usuário seleciona a opção de Multiterminal no menu de inicialização. Ela contêm também algumas informações sobre o hardware onde o sistema foi testado durante o desenvolvimento.
+
 
 Especificação do Hardware usado nos testes
 ------------------------------------------

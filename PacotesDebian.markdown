@@ -152,16 +152,3 @@ Este pacote instala o arquivo de configuração com os dados específicos da UFS
 * */opt/provas/images/wallpaper.png* - Papel de parede da área de trabalho.
 * */opt/provas/moodle_provas.conf* - Arquivo de configuração interno do Moodle Provas.
 
-
-Pacote network-diagnostic
--------------------------
-
-Este pacote instala o programa de diagnóstico da conexão de rede, descrito com mais detalhes na página [Programa de Diagnóstico da Conexão de Rede](NetworkDiagnostic).
-
-**Dependências principais**: `TODO`
-
-**Arquivos do pacote:**
-
-* */etc/skel/Desktop/network-diagnostic.desktop* - Atalho para o programa, que é copiado para a área de trabalho de cada usuário novo criado no sistema.
-* */opt/provas/network-diagnostic/main.py* - Script principal do programa.
-* */opt/provas/network-diagnostic/network_diagnostic.py* - Classe de diagnóstico da rede.

@@ -6,7 +6,7 @@ O menu de inicialização é exibido no momento do *boot* do computador, ele exi
 Opções padrão
 -------------
 
-Na tela abaixo são exibidas as opções padrão do LiveCD (março de 2015). As opções padrão são aquelas disponíveis para o usuário final, pois há outras opções que podem ser ativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
+Na tela abaixo são exibidas as opções padrão do LiveCD (março de 2015). Algumas das opções podem ser ativadas/desativadas pelo arquivo global de configuração (*config/livecd_provas.conf*), elas serão descritas mais abaixo na seção *Opções do administrador*.
 
 Tela principal:
 
@@ -78,9 +78,10 @@ Opções do Administrador
 As opções do administrador, são aquelas que o responsável pela geração do LiveCD pode ativar ou desativar no arquivo *config/livecd_provas.conf*, atualmente existem quatro opções, que são as seguintes (elas ficam ativadas com o valor *'yes'*, e ficam desativadas com o valor *'no'*):
 
 * enable_admin_access (Valor padrão: *'no'*)
-* enable_send_logs (Valor padrão: *'no'*)
+* enable_send_logs (Valor padrão: *'yes'*)
 * enable_multiseat (Valor padrão: *'yes'*)
-* enable_memtest (Valor padrão: *'no'*)
+* enable_check_media (Valor padrão: *'yes'*)
+* enable_memtest (Valor padrão: *'yes'*)
 
 
 ### enable_admin_access
@@ -98,6 +99,7 @@ Esta opção também ativa a instalação do *openssh-server*, para que o sistem
 
 O acesso administrativo é ativado dentro do *CHROOT* através da função `enable_admin_access()` definida no arquivo *scripts/chroot/includes/functions_chroot.sh*.
 
+Os arquivos ISO gerados terão o sufixo *_admin*, por exemplo: *provas-3.1-20150319_i386_admin.iso*
 
 ### enable_send_logs
 
@@ -112,9 +114,13 @@ O acesso administrativo é ativado dentro do *CHROOT* através da função `enab
 Esta opção ativa o suporte a multiterminais no menu de inicialização. Se ela estiver desativada, além de não aparecer as opções de *multiterminal* no menu de inicialização, o pacote *moodle-multiseat* também será removido (esta ação é realizada pelos scripts do CHROOT - *scripts/chroot/install_packages.sh* e *scripts/chroot/upgrade_packages.sh*)
 
 
+### enable_check_media
+
+Este parâmetro habilita a opção **Verificar problemas de leitura no CD** no menu de inicialização.
+
 ### enable_memtest
 
-Esta opção ativa o [memtest86+](http://www.memtest.org) no menu de inicialização, através da opção **Verificar a memória do computador**.
+Este parâmetro habilita o [memtest86+](http://www.memtest.org) no menu de inicialização, através da opção **Verificar a memória do computador**.
 
 O *memtest86+* é um pequeno utilitário para teste da memória RAM do computador, ele identifica quando a memória RAM do computador apresenta defeitos que causam o corrompimento dos dados, o que pode provocar erros aleatórios no sistema.
 
@@ -122,5 +128,10 @@ O *memtest86+* é um pequeno utilitário para teste da memória RAM do computado
 
 
 Tela de desligamento:
+
+Tela exibida quando seleciona-se a opção de *Desligar*. Ela é exibida somente se o computador foi inicializado através de um CD, nas outras possíveis opções de inicialização o computador desligará sem exibir essa tela (Inicializado através do pendrive ou boot pela rede - PXE).
+
+OBS: Computadores inicializados no modo multiterminal devem ser desligados pressionando e soltando o botão de ligar, o sistema deve desligar automaticamente.
+
 
 ![shutdown](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/c9a9e90707/shutdown.png)

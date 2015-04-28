@@ -2,16 +2,13 @@ Configuração do Xorg em um Multiterminal com 2 placas de vídeo independentes
 ============================================================================
 
 
-**ATENÇÃO: ESTA PÁGINA ESTÁ DESATUALIZADA E SERÁ REVISADA EM BREVE.**
-
-
 Especificação do Hardware usado nos testes
 ------------------------------------------
 
 * **Processador**: Intel Core2Duo E8500 @3.16GHz
 * **Placa mãe**: ECS GF7100/7050PVT-M3 MCP73 - BIOS Release 26/03/2008
-* **Placa de vídeo onboard**: NVIDIA Corporation C73 [GeForce 7100 / nForce 630i] (rev a2)
-* **Placa de vídeo offboard**: NVIDIA Corporation G72 [GeForce 7300 SE/7200 GS] (rev a1)
+* **Placa de vídeo onboard**: NVIDIA Corporation C73 \[GeForce 7100 / nForce 630i\] (rev a2)
+* **Placa de vídeo offboard**: NVIDIA Corporation G72 \[GeForce 7300 SE/7200 GS\] (rev a1)
 * **Memória RAM**: 4GB
 * **Disco rígido**: SAMSUNG HD322HJ 1AC0 320GB
 * **Monitor 1**: LG Flatron L1755S
@@ -54,19 +51,4 @@ Configuração inicial - Pontos chave
 
 * Os arquivos *xorg-seat#.conf* são arquivos que além de especificar o *BusID* da placa de vídeo onde o X deve carregar, também contêm a definição do mouse e do teclado associados àquele *seat*. O caminho dos dispositivos de entrada será padrão, o do mouse será */dev/multiseat/mouse#* e do teclado será */dev/multiseat/keyboard#* (onde # é o número do *seat*).
 
-* Os dispositivos */dev/multiseat/mouse#* e */dev/multiseat/keyboard#* são criados através de regras do *udev* colocadas dentro do diretório */etc/udev/rules.d/*, essas regras devem ser criadas pelo programa de configuração.
-
-
-Definindo a sessão padrão - LXDE
---------------------------------
-
-*TODO*: Essa configuração substitui a configuração do .xinitrc:
-
-Definir a sessão padrão do Ubuntu:
-
-`# update-alternatives --config x-session-manager`
-
-É o mesmo que mudar o link simbólico de: */etc/alternatives/x-session-manager* para o executável que carrega a sessão do Window Manager, por exemplo:
-
-* /usr/bin/lxsession (LXDE)
-* /usr/bin/gnome-session (Padrão do Ubuntu)
+* Os dispositivos */dev/multiseat/mouse#* e */dev/multiseat/keyboard#* são criados através de regras do *udev* colocadas dentro do diretório */etc/udev/rules.d/*, essas regras são criadas pelo programa de configuração.

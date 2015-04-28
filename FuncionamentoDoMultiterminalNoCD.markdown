@@ -7,7 +7,7 @@ Esta segunda opção foi adicionada pois o primeiro Xorg que era inicializado, �
 
 
 
-![boot_menu1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/bf4ba274c0/boot_menu1.png)
+![menu_boot1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/40f1dc5b2dfd5d6f577a4191bfa145b1/menu_boot1.png)
 
 
 Comportamento do Multiterminal

@@ -21,6 +21,8 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 * [Configuração do ambiente gráfico LXDE](ConfiguracaoLXDE)
 * [Configuração do navegador Mozilla Firefox](ConfiguracaoMozillaFirefox)
 * [Configuração do Menu de inicialização](ConfiguracaoMenuDeBoot)
+* [Funcionamento do Assistente de Configuração do Multiterminal
+](FuncionamentoDoAssistenteDeConfiguracaoDoMultiterminal)
 * [Suporte a Multiterminal](SuporteMultiterminal)
 
 **Outros**

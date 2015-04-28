@@ -29,6 +29,11 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 
 7. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
+[seat1_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/7aac48ea510c8ec22a4e9f1187986772/seat1_keyboard1.png)
+![seat1_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/e8c5dc4764074ca7b80d848753c4ad0f/seat1_mouse1.png)
+![seat2_keyboard1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/e2544d892a506fad127cc87c7b87fb22/seat2_keyboard1.png)
+![seat2_mouse1](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/84fcb29dab863972ebcda5ef495e4c70/seat2_mouse1.png)
+
 
 ### Área de trabalho carregada.
 
@@ -46,4 +51,4 @@ O navegador *Mozilla Firefox* é carregado automaticamente quando a área de tra
 
 Caso a internet não esteja funcionando, será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível conexão via rede sem fio, neste caso ela deverá ser configurada manualmente clicando com o botão esquerdo no ícone de rede (aquele em forma de *leque*) do lado do relógio do sistema.
 
-![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)
+![desktop_sem_internet](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/90edb7e0f6/desktop_sem_internet.png)!

@@ -50,5 +50,5 @@ Outras páginas
 ---------------
 
 * [Funcionamento do Multiterminal no LiveCD do Moodle Provas](FuncionamentoDoMultiterminalNoCD)
-* [Configuração do Xorg](ConfiguracaoXorg)
-* [Programa de configuração automática](ConfiguracaoAutomatica)
+* [Funcionamento do Assistente de Configuração do Multiterminal
+](FuncionamentoDoAssistenteDeConfiguracaoDoMultiterminal)

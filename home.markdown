@@ -10,6 +10,7 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 
 **Informações Gerais**
 * [Novidades na versão 3.1 - Março de 2015](NovidadesVersao31)
+* [Funcionamento do Multiterminal no LiveCD do Moodle Provas](FuncionamentoDoMultiterminalNoCD)
 * [Menu de inicialização](MenuDeBoot)
 * [Restrições de segurança](RestricoesDeSeguranca)
 * [Sistema de configuração online](SistemaDeConfiguracaoOnline)

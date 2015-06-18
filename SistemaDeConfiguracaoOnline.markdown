@@ -127,3 +127,5 @@ Desativar a configuração online fará com que o sistema do LiveCD não carregu
 
 O sistema de geração da ISO do LiveCD possui o parâmetro **enable_hardcoded_online_config** no arquivo *config/livecd_provas.conf*. Quando este parâmetro é ativado com o valor 'yes', o sistema gerará o pacote de configuração do LiveCD (*moodle-provas-config*) com uma cópia do arquivo *moodle_provas_online.conf* (que deve estar devidamente configurado e presente no diretório *config/*). Assim a ISO final gerada conterá uma cópia do arquivo */opt/provas/moodle_provas_online.conf* e o LiveCD utilizará ele ao invés de carregar o arquivo *JSON* do servidor remoto.
 
+**OBSERVAÇÃO IMPORTANTE**: Quando o servidor do Moodle Provas é o mesmo que o servidor onde o arquivo de configuração *JSON* se encontra, ele não precisa ser adicionado à lista de IPs liberados do arquivo *JSON*, mas caso a opção **enable_hardcoded_online_config** seja ativada, o IP do servidor do Moodle Provas deve ser adicionado à lista de IPs permitidos (*allowed_tcp_out_ipv4*) do arquivo */opt/provas/moodle_provas_online.conf*.
+

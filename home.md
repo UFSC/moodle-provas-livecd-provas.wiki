@@ -27,3 +27,4 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 
 **Outros**
 * [Configuração de um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)
+* [Configuração de um servidor de boot remoto (PXE)](ConfigurandoServidorBootRemoto)

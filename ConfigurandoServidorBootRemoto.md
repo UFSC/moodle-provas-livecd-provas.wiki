@@ -16,6 +16,16 @@ sudo apt-get install tftpd-hpa xinetd isc-dhcp-server
 sudo apt-get install nfs-kernel-server
 ```
 
+Menu de Inicialização
+---------------------
+
+O menu de inicialização é baseado no Syslinux, assim como o [menu de inicialização do CD](ConfiguracaoMenuDeBoot), portanto a configuração visual dele é igual.
+
+
+### Suporte a UEFI
+
+
+
 Outras Informações
 ------------------
 

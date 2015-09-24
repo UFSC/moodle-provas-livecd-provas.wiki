@@ -4,6 +4,11 @@ Configurando um Servidor de Boot Remoto PXE
 Instalação de pacotes no servidor (Ubuntu)
 ------------------------------------------
 
+Esta página trata da instalação e configuração de um servidor de boot remoto via PXE, a configuração é genérica, podendo ser utilizada em outros cenários, não apenas para o boot remoto do CD de Provas do Moodle.
+
+OBS: Você precisará configurar alguns parâmetros no servidor DHCP da sua rede, esta página aborda apenas a configuração específica do servidor DHCP da ISC, sem abordar sua instalação, veja na seção _Configuração do Servidor DHCP_.
+
+
 ### Servidor TFTP
 
 ```
@@ -90,6 +95,30 @@ Observe que dentro de cada um dos diretórios criados, há um link simbólico pa
 * O diretório _efi64_ contêm os arquivos para computadores com UEFI de 64-bit. O kernel obrigatoriamente deverá ser de 64-bit também.
 
 Nenhum desses _loaders_ para UEFI suporta _Secure Boot_, pois eles não foram assinados digitalmente por uma entidade reconhecida, portanto a opção de _Secure Boot_ deve estar desabilitada no computador.
+
+
+Configuração do Servidor DHCP
+-----------------------------
+
+Para que os computadores da rede possam encontrar o servidor de boot remoto, é necessário informar a eles onde está este servidor, uma das formas de fazer isso é configurando o servidor DHCP para fornecer esses dados, adicionando os seguintes parâmetros (configuração válida para o DHCPD da ISC):
+
+```
+option architecture-type code 93 = unsigned integer 16;
+
+if option arch = 00:00 {
+    filename "bios/pxelinux.0";
+} elsif option arch = 00:09 {
+    filename "efi64/syslinux.efi";
+} elsif option arch = 00:07 {
+    filename "efi64/syslinux.efi";
+} elsif option arch = 00:06 {
+    filename "efi32/syslinux.efi";
+} else {
+    filename "bios/pxelinux.0";
+}
+```
+
+Mais detalhes em http://www.syslinux.org/wiki/index.php/PXELINUX#UEFI
 
 
 Outras Informações

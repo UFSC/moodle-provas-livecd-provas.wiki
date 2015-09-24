@@ -81,9 +81,15 @@ Observe o seguinte:
 
 ### Loaders com suporte BIOS e UEFI
 
-Para adicionar os _loaders_ ao sistema de boot remoto, utilize o script presente no repositório (a partir do PROVAS_32_TESTING), em _extra/boot-remoto/prepare_loaders.sh_, ele deve ser executado dentro do diretório _/var/lib/tftpboot/_, ele criará três diretórios: _bios_, _efi32_ e _efi64_, cada um com todos arquivos necessários (dependências).
+Para adicionar os _loaders_ ao sistema de boot remoto, utilize o script presente no repositório (a partir do PROVAS_32_TESTING), em _extra/boot-remoto/prepare_loaders.sh_, ele deve ser executado dentro do diretório _/var/lib/tftpboot/_, serão criados três diretórios: _bios_, _efi32_ e _efi64_, cada um com todos arquivos necessários (dependências). Para saber mais sobre as dependências, veja este link: http://www.syslinux.org/wiki/index.php/Library_modules
 
-Observe que dentro de cada um desses diretórios criados, há um link simbólico para _../pxelinux.cfg/_ e outro para _../export/_ , eles são necessários pois o _loader_ utilizará sua própria localização como raíz, para localizar os demais arquivos.
+Observe que dentro de cada um dos diretórios criados, há um link simbólico para _../pxelinux.cfg/_ e outro para _../export/_ , eles são necessários pois o _loader_ utilizará sua própria localização como raíz, para localizar os demais arquivos.
+
+* O diretório _bios_ contêm os arquivos para computadores com BIOS ou UEFI no modo _Legacy_.
+* O diretório _efi32_ contêm os arquivos para computadores com UEFI de 32-bit (são bem raros).
+* O diretório _efi64_ contêm os arquivos para computadores com UEFI de 64-bit. O kernel obrigatoriamente deverá ser de 64-bit também.
+
+Nenhum desses _loaders_ para UEFI suporta _Secure Boot_, pois eles não foram assinados digitalmente por uma entidade reconhecida, portanto a opção de _Secure Boot_ deve estar desabilitada no computador.
 
 
 Outras Informações

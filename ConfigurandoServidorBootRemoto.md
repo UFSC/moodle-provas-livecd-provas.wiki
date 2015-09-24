@@ -19,14 +19,18 @@ sudo apt-get install nfs-kernel-server
 Configuração
 ------------
 
-### Diretório /var/lib/tftpboot
+### Diretório /var/lib/tftpboot/
 
 Este diretório será a base do sistema de boot remoto, ele conterá os _filesystems_ exportados pelo servidor NFS, as configurações do menu de inicialização e os arquivos binários dos _loaders_ PXE (provenientes do _Syslinux).
 
 
-### Diretório /var/lib/tftpboot/export
+### Diretório /var/lib/tftpboot/export/
 
 Diretório que contêm os pontos de montagens das ISOs (ou o _filesystem_ raíz de algum sistema). Este diretório é referenciado nos arquivos de configuração.
+
+### Diretório /var/lib/tftpboot/pxelinux.cfg/
+
+Este diretório deve ser criado caso não exista, ele conterá os arquivos de configuração do _loader pxelinux_, veja mais abaixo na seção de configuração do menu de inicialização.
 
 
 ### /etc/fstab
@@ -52,7 +56,28 @@ Cada ponto de montagem presente em /var/lib/tftpboot/export deve ser exportado n
 Menu de Inicialização
 ---------------------
 
-O menu de inicialização é baseado no Syslinux, assim como o [menu de inicialização do CD](ConfiguracaoMenuDeBoot), portanto a configuração visual dele é igual.
+O menu de inicialização é baseado no Syslinux, assim como o [menu de inicialização do CD](ConfiguracaoMenuDeBoot), portanto a configuração visual dele é igual, porém são necessários alguns parâmetros adicionais para a configuração do servidor NFS.
+
+A configuração principal do menu de inicialização deve ser salva no arquivo _/var/lib/tftpboot/pxelinux.cfg/default_, pois é esse o arquivo que o _loader pxelinux_ irá procurar no momento da inicialização, ele funciona da mesma forma que o _isolinux.cfg_ do LiveCD.
+
+A configuração para o caso do boot remoto difere da configuração para o LiveCD nos parâmetros que são passados para o KERNEL, veja um exemplo abaixo:
+
+```
+LABEL provas3_32
+   MENU LABEL Moodle Provas (32-bit)
+   KERNEL export/provas3_32/casper/vmlinuz
+   APPEND boot=casper netboot=nfs initrd=export/provas3_32/casper/initrd.xz nfsroot=150.162.123.123:/var/lib/tftpboot/export/provas3_32
+```
+
+Observe o seguinte:
+
+* A linha KERNEL aponta para o kernel do sistema que foi exportado via NFS, o nome desse arquivo pode ser diferente.
+* O parâmetro **initrd** na linha APPEND aponta para o *filesystem* inicial que é carregado pelo kernel, o nome desse arquivo pode ser diferente.
+* Na linha APPEND estão presentes os parâmetros adicionais **boot**, **netboot** e **nfsroot**.
+* O parâmetro **boot=casper** e **netboot=nfs** são constantes.
+* O parâmetro **nfsroot** deve ser configurado com o endereço IP do seu servidor NFS e o caminho do ponto de montagem que foi exportado por ele.
+
+
 
 
 ### Suporte a UEFI

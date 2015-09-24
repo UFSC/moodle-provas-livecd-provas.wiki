@@ -79,8 +79,11 @@ Observe o seguinte:
 
 
 
-### Suporte a UEFI
+### Loaders com suporte BIOS e UEFI
 
+Para adicionar os _loaders_ ao sistema de boot remoto, utilize o script presente no repositório (a partir do PROVAS_32_TESTING), em _extra/boot-remoto/prepare_loaders.sh_, ele deve ser executado dentro do diretório _/var/lib/tftpboot/_, ele criará três diretórios: _bios_, _efi32_ e _efi64_, cada um com todos arquivos necessários (dependências).
+
+Observe que dentro de cada um desses diretórios criados, há um link simbólico para _../pxelinux.cfg/_ e outro para _../export/_ , eles são necessários pois o _loader_ utilizará sua própria localização como raíz, para localizar os demais arquivos.
 
 
 Outras Informações

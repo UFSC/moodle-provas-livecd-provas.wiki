@@ -56,9 +56,9 @@ Cada ponto de montagem presente em /var/lib/tftpboot/export deve ser exportado n
 Menu de Inicialização
 ---------------------
 
-O menu de inicialização é baseado no Syslinux, assim como o [menu de inicialização do CD](ConfiguracaoMenuDeBoot), portanto a configuração visual dele é igual, porém são necessários alguns parâmetros adicionais para a configuração do servidor NFS.
+O menu de inicialização é baseado no Syslinux, assim como o [menu de inicialização do CD](ConfiguracaoMenuDeBoot), portanto a configuração visual dele é igual, porém são necessários alguns parâmetros adicionais para cada sistema que estará disponível no menu.
 
-A configuração principal do menu de inicialização deve ser salva no arquivo _/var/lib/tftpboot/pxelinux.cfg/default_, pois é esse o arquivo que o _loader pxelinux_ irá procurar no momento da inicialização, ele funciona da mesma forma que o _isolinux.cfg_ do LiveCD.
+A configuração principal do menu de inicialização deve ser salva no arquivo _/var/lib/tftpboot/pxelinux.cfg/default_, pois é esse o arquivo que o _loader pxelinux_ irá procurar no momento da inicialização, este arquivo funciona da mesma forma que o _isolinux.cfg_ do LiveCD.
 
 A configuração para o caso do boot remoto difere da configuração para o LiveCD nos parâmetros que são passados para o KERNEL, veja um exemplo abaixo:
 
@@ -73,8 +73,7 @@ Observe o seguinte:
 
 * A linha KERNEL aponta para o kernel do sistema que foi exportado via NFS, o nome desse arquivo pode ser diferente.
 * O parâmetro **initrd** na linha APPEND aponta para o *filesystem* inicial que é carregado pelo kernel, o nome desse arquivo pode ser diferente.
-* Na linha APPEND estão presentes os parâmetros adicionais **boot**, **netboot** e **nfsroot**.
-* O parâmetro **boot=casper** e **netboot=nfs** são constantes.
+* Os parâmetros **boot=casper** e **netboot=nfs** são constantes.
 * O parâmetro **nfsroot** deve ser configurado com o endereço IP do seu servidor NFS e o caminho do ponto de montagem que foi exportado por ele.
 
 

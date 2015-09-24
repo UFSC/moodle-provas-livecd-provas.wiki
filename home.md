@@ -26,5 +26,5 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 * [Suporte a Multiterminal](SuporteMultiterminal)
 
 **Outros**
-* [Configurando de um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)
-* [Configurando de um servidor de boot remoto (PXE)](ConfigurandoServidorBootRemoto)
+* [Configurando um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)
+* [Configurando um servidor de boot remoto (PXE)](ConfigurandoServidorBootRemoto)

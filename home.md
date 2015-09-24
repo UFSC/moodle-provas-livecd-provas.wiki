@@ -20,11 +20,11 @@ Esta página contém a documentação do Sistema de Geração da ISO do LiveCD d
 * [Descrição dos pacotes Debian](PacotesDebian)
 * [Configuração do ambiente gráfico LXDE](ConfiguracaoLXDE)
 * [Configuração do navegador Mozilla Firefox](ConfiguracaoMozillaFirefox)
-* [Configuração do Menu de inicialização](ConfiguracaoMenuDeBoot)
+* [Configuração do menu de inicialização](ConfiguracaoMenuDeBoot)
 * [Funcionamento do Assistente de Configuração do Multiterminal
 ](FuncionamentoDoAssistenteDeConfiguracaoDoMultiterminal)
 * [Suporte a Multiterminal](SuporteMultiterminal)
 
 **Outros**
-* [Configuração de um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)
-* [Configuração de um servidor de boot remoto (PXE)](ConfigurandoServidorBootRemoto)
+* [Configurando de um repositório de pacotes deb](ConfigurandoUmRepositorioDebian)
+* [Configurando de um servidor de boot remoto (PXE)](ConfigurandoServidorBootRemoto)

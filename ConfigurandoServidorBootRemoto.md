@@ -42,12 +42,13 @@ Este diretório deve ser criado caso não exista, ele conterá os arquivos de co
 
 Configurar o caminho do diretório e o range de portas se necessário (para liberar no firewall).
 
+```
 TFTP_USERNAME="tftp"
 TFTP_DIRECTORY="/var/lib/tftpboot"
 # TFTP_ADDRESS="[::]:69"
 TFTP_ADDRESS="0.0.0.0:69"
 TFTP_OPTIONS="--secure --port-range 49152:65534 -v"
-
+```
 
 ### /etc/fstab
 

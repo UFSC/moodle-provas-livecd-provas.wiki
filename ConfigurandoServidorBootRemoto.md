@@ -24,6 +24,14 @@ sudo apt-get install nfs-kernel-server
 Configuração
 ------------
 
+Criar os diretórios que serão utilizados:
+
+```
+mkdir -p /var/lib/tftpboot/export/provas_32
+mkdir -p /var/lib/tftpboot/export/provas_64
+mkdir -p /var/lib/tftpboot/pxelinux.cfg
+```
+
 ### Diretório /var/lib/tftpboot/
 
 Este diretório será a base do sistema de boot remoto, ele conterá os _filesystems_ exportados pelo servidor NFS, as configurações do menu de inicialização e os arquivos binários dos _loaders_ PXE (provenientes do _Syslinux).

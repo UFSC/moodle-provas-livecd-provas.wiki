@@ -123,7 +123,7 @@ Configuração do Servidor DHCP
 Para que os computadores da rede possam encontrar o servidor de boot remoto, é necessário informar a eles onde está este servidor, uma das formas de fazer isso é configurando o servidor DHCP para fornecer esses dados, adicionando os seguintes parâmetros (configuração válida para o DHCPD da ISC):
 
 ```
-option architecture-type code 93 = unsigned integer 16;
+option arch code 93 = unsigned integer 16;
 
 if option arch = 00:00 {
     filename "bios/pxelinux.0";

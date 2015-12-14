@@ -170,7 +170,7 @@ Mais detalhes em http://www.syslinux.org/wiki/index.php/PXELINUX#UEFI
 Configurações Específicas para a Utilização com um Servidor DHCP não Autoritativo
 ---------------------------------------------------------------------------------
 
-Em uma rede que já possui um servidor DHCP ativo e não é possível alterar sua configuração para suportar o boot via PXE, pode-se configurar um servidor DHCP no próprio computador de boot remoto, para que ele sirva IP apenas para os clientes PXE, ou seja, apenas para os computadores que forem iniciar através da opção de inicialização pela rede.
+Em uma rede que já possui um servidor DHCP ativo e não é possível alterar sua configuração para suportar o boot via PXE, pode-se configurar um servidor DHCP no próprio computador de boot remoto, para que este sirva IP apenas aos clientes PXE, ou seja, apenas para os computadores que iniciarem através da opção de boot pela rede.
 
 Aqui são listadas apenas as configurações adicionais, todo o processo de configuração do servidor PXE, descrito acima, deve ser executado antes, exceto a parte de configuração do servidor DHCP.
 
@@ -221,7 +221,9 @@ shared-network LOCAL-NET {
 
 ### /etc/network/interfaces
 
+Também é necessário configurar um _alias_ na interface de rede, com o endereço IP que será utilizado no servidor DHCP não autoritativo.
 
+Observe que também é definido um script que será executado quando a interface de rede for inicializada, durante o boot deste computador, a função do script é descrita abaixo.
 
 ```
 auto lo
@@ -240,7 +242,9 @@ netmask 255.255.255.0
 
 ### /root/tftpconfig.sh
 
-Este script deve ter permissão de execução (_chmod +x /root/tftpconfig.sh_).
+Este script é executado quando a interface de rede do computador é inicializada, durante o boot do computador.
+
+O script deve ter permissão de execução (_chmod +x /root/tftpconfig.sh_).
 
 ```
 #!/bin/bash

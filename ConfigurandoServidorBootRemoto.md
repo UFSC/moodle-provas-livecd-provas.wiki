@@ -237,7 +237,7 @@ sed "s/%IP%/$IP/g" /var/lib/tftpboot/pxelinux.cfg/default.template > /var/lib/tf
 
 ### /var/lib/tftpboot/pxelinux.cfg/default
 
-O arquivo _/var/lib/tftpboot/pxelinux.cfg/default_ deve ser renomeado para _default.template_, e o campo _nfsroot=192.168.1.1_ deve ser alterado para _nfsroot=$IP_, pois este campo será atualizado dinamicamente com o IP que a interface de rede obteve da rede local, ficando dessa forma, por exemplo:
+O arquivo _/var/lib/tftpboot/pxelinux.cfg/default_ deve ser renomeado para _default.template_, e o campo _nfsroot=192.168.1.1_ deve ser alterado para _nfsroot=%IP%_, pois este campo será atualizado dinamicamente pelo script _/root/tftpconfig.sh_, utilizando o IP que a interface de rede obteve do servidor DHCP da rede local, ficando assim, por exemplo:
 
 ```
 DEFAULT vesamenu.c32                                                                                         

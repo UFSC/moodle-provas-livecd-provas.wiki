@@ -167,6 +167,125 @@ if option arch = 00:00 {
 Mais detalhes em http://www.syslinux.org/wiki/index.php/PXELINUX#UEFI
 
 
+Configurações Específicas para a Utilização com um Servidor DHCP não Autoritativo
+---------------------------------------------------------------------------------
+
+Em uma rede que já possui um servidor DHCP ativo e não é possível alterar sua configuração para suportar o boot via PXE, pode-se configurar um servidor DHCP no próprio computador de boot remoto, para que ele sirva IP apenas para os clientes PXE, ou seja, apenas para os computadores que forem iniciar através da opção de inicialização pela rede.
+
+Aqui são listadas apenas as configurações adicionais, todo o processo de configuração do servidor PXE, descrito acima, deve ser executado antes, exceto a parte de configuração do servidor DHCP.
+
+
+### /etc/dhcp/dhcpd.conf
+
+
+
+```
+default-lease-time 600;
+max-lease-time 7200;
+log-facility local7;
+
+allow booting;
+allow bootp;
+
+class "pxeclients" {
+	match if substring(option vendor-class-identifier, 0, 9) = "PXEClient";
+	next-server 192.168.42.254;
+	filename "pxelinux.0";
+}
+
+shared-network LOCAL-NET {
+	subnet 0.0.0.0 netmask 0.0.0.0 {}
+	subnet 192.168.42.0 netmask 255.255.255.0 {
+		pool {
+			allow members of "pxeclients";
+			range 192.168.42.1 192.168.42.240;
+		}
+	}
+}
+```
+
+
+### /etc/network/interfaces
+
+
+
+```
+auto lo
+iface lo inet loopback
+
+auto eth0
+iface eth0 inet dhcp
+post-up /root/tftpconfig.sh
+
+auto eth0:0
+iface eth0:0 inet static
+address 192.168.42.254
+netmask 255.255.255.0
+```
+
+
+### /root/tftpconfig.sh
+
+Este script deve ter permissão de execução (_chmod +x /root/tftpconfig.sh_).
+
+```
+#!/bin/bash
+
+IP=$(ifconfig eth0 | awk -F"[: ]+" '/inet addr:/ {print $4}')
+sed "s/%IP%/$IP/g" /var/lib/tftpboot/pxelinux.cfg/default.template > /var/lib/tftpboot/pxelinux.cfg/default
+```
+
+### /var/lib/tftpboot/pxelinux.cfg/default
+
+O arquivo _/var/lib/tftpboot/pxelinux.cfg/default_ deve ser renomeado para _default.template_, e o campo _nfsroot=192.168.1.1_ deve ser alterado para _nfsroot=$IP_, pois este campo será atualizado dinamicamente com o IP que a interface de rede obteve da rede local, ficando dessa forma, por exemplo:
+
+```
+DEFAULT vesamenu.c32                                                                                         
+TIMEOUT 20                                                                                                   
+
+menu title     Servico de carga remota SETIC/UFSC
+menu color screen   37;40      #80ffffff #00000000 std
+menu color border   30;44      #40000000 #00000000 std
+menu color title    1;36;44    #c0FFCC00 #00000000 std
+menu color unsel    37;44      #FF000000 #00000000 none
+menu color hotkey   1;37;44    #ffffffff #00000000 std
+menu color sel      7;37;40    #e0FFFFFF #FF001130 all
+menu color hotsel   1;7;37;40  #e0400000 #20ff8000 all
+menu color disabled 1;30;44    #FF0f4679 #00000000 none
+menu color scrollbar    30;44      #FF000000 #00000000 std
+menu color tabmsg   31;40      #90ffff00 #00000000 std
+menu color cmdmark  1;36;40    #c000ffff #00000000 std
+menu color cmdline  37;40      #c0ffffff #00000000 std
+menu color pwdborder    30;47      #80ffffff #20ffffff std
+menu color pwdheader    31;47      #80ff8080 #20ffffff std
+menu color pwdentry 30;47      #80ffffff #20ffffff std
+menu color timeout_msg  37;40      #80ffffff #00000000 std
+menu color timeout  1;37;40    #c0ffffff #00000000 std
+menu color help     37;40      #c0ffffff #00000000 std
+menu color msg07    37;40      #90ffffff #00000000 std
+
+menu width 80
+menu margin 5
+menu passwordmargin 3
+menu rows 15
+menu tabmsgrow 18
+menu cmdlinerow 18
+menu endrow 24
+menu passwordrow 11
+menu timeoutrow 20
+
+menu separator
+
+Label provas
+  menu label ===== Moodle Provas =====
+  menu disabled
+
+LABEL provas3_32
+   MENU LABEL Moodle Provas (32-bit)
+   KERNEL export/provas3_32/casper/vmlinuz
+   APPEND boot=casper netboot=nfs initrd=export/provas3_32/casper/initrd.xz nfsroot=%IP%:/var/lib/tftpboot/export/provas3_32
+``` 
+
 Outras Informações
 ------------------
 

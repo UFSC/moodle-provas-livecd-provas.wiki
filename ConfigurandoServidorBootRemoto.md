@@ -12,7 +12,7 @@ OBS: Você precisará configurar alguns parâmetros no servidor DHCP da sua rede
 ### Servidor TFTP
 
 ```
-sudo apt-get install tftpd-hpa xinetd isc-dhcp-server
+sudo apt-get install tftpd-hpa isc-dhcp-server
 ```
 
 ### Servidor NFS
@@ -55,7 +55,33 @@ TFTP_USERNAME="tftp"
 TFTP_DIRECTORY="/var/lib/tftpboot"
 # TFTP_ADDRESS="[::]:69"
 TFTP_ADDRESS="0.0.0.0:69"
-TFTP_OPTIONS="--secure --port-range 49152:65534 -v"
+TFTP_OPTIONS="--secure --port-range 49152:65534 -vv"
+```
+
+### /etc/default/nfs-kernel-server
+
+Configurar o número de _servers to start up_ (parâmetro _RPCNFSDCOUNT_), os parâmetros _RPCMOUNTDOPTS_ e _RPCSVCGSSDOPTS_.
+
+```
+# Number of servers to start up
+RPCNFSDCOUNT=16
+
+# Runtime priority of server (see nice(1))
+RPCNFSDPRIORITY=0
+
+# Options for rpc.mountd.
+# If you have a port-based firewall, you might want to set up
+# a fixed port here using the --port option. For more information, 
+# see rpc.mountd(8) or http://wiki.debian.org/SecuringNFS
+# To disable NFSv4 on the server, specify '--no-nfs-version 4' here
+RPCMOUNTDOPTS="--manage-gids -p 32767"
+
+# Do you want to start the svcgssd daemon? It is only required for Kerberos
+# exports. Valid alternatives are "yes" and "no"; the default is "no".
+NEED_SVCGSSD=""
+
+# Options for rpc.svcgssd.
+RPCSVCGSSDOPTS="--syslog"
 ```
 
 ### /etc/fstab

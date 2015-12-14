@@ -175,9 +175,9 @@ Em uma rede que já possui um servidor DHCP ativo e não é possível alterar su
 Aqui são listadas apenas as configurações adicionais, todo o processo de configuração do servidor PXE, descrito acima, deve ser executado antes, exceto a parte de configuração do servidor DHCP.
 
 
-### /etc/dhcp/dhcpd.conf
+### /etc/dhcp/dhcpd.conf - Configuração do servidor DHCP
 
-
+Aqui configuramos o servidor DHCP para responder apenas as requisições de clientes PXE.
 
 ```
 default-lease-time 600;
@@ -188,19 +188,33 @@ allow booting;
 allow bootp;
 
 class "pxeclients" {
-	match if substring(option vendor-class-identifier, 0, 9) = "PXEClient";
-	next-server 192.168.42.254;
-	filename "pxelinux.0";
+    match if substring(option vendor-class-identifier, 0, 9) = "PXEClient";
+    next-server 192.168.42.254;
+    
+    option arch code 93 = unsigned integer 16;
+    
+    if option arch = 00:00 {
+        filename "bios/pxelinux.0";
+    } elsif option arch = 00:09 {
+        filename "efi64/syslinux.efi";
+    } elsif option arch = 00:07 {
+        filename "efi64/syslinux.efi";
+    } elsif option arch = 00:06 {
+        filename "efi32/syslinux.efi";
+    } else {
+        filename "bios/pxelinux.0";
+    }
+}
 }
 
 shared-network LOCAL-NET {
-	subnet 0.0.0.0 netmask 0.0.0.0 {}
-	subnet 192.168.42.0 netmask 255.255.255.0 {
-		pool {
-			allow members of "pxeclients";
-			range 192.168.42.1 192.168.42.240;
-		}
-	}
+    subnet 0.0.0.0 netmask 0.0.0.0 {}
+    subnet 192.168.42.0 netmask 255.255.255.0 {
+        pool {
+            allow members of "pxeclients";
+            range 192.168.42.1 192.168.42.240;
+        }
+    }
 }
 ```
 

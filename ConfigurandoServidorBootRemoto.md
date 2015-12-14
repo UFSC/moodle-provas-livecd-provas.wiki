@@ -242,7 +242,7 @@ netmask 255.255.255.0
 
 ### /root/tftpconfig.sh
 
-Este script é executado quando a interface de rede do computador é inicializada, durante o boot do computador.
+Este script é executado quando a interface de rede do computador é inicializada, durante o boot do computador, ele atualiza a configuração do servidor de boot PXE com o endereço IP que o DHCP da rede local forneceu ao computador, mais especificamente, ele atualiza o endereço do servidor NFS, que será acessado pelos computadores clientes no arquivo _/var/lib/tftpboot/pxelinux.cfg/default_.
 
 O script deve ter permissão de execução (_chmod +x /root/tftpconfig.sh_).
 

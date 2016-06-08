@@ -27,8 +27,8 @@ Configuração
 Criar os diretórios que serão utilizados:
 
 ```
-mkdir -p /var/lib/tftpboot/export/provas_32
-mkdir -p /var/lib/tftpboot/export/provas_64
+mkdir -p /var/lib/tftpboot/export/provas3_32
+mkdir -p /var/lib/tftpboot/export/provas3_64
 mkdir -p /var/lib/tftpboot/pxelinux.cfg
 ```
 

@@ -310,10 +310,10 @@ Outras Informações
 ### Estrutura do Servidor de Boot Remoto da UFSC
 
 
-![Diagrama_Rede_UFSC](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/cbfc6aa9c0fd68e6db5ea34f1ef502db/Diagrama_Rede_UFSC.jpg)
+![Diagrama_Rede_UFSC](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/Diagrama_Rede_UFSC.jpg)
 
 
 ### ISO para Boot Remoto Polos
 
 
-![Diagrama_Rede_Polo](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/uploads/f08e63cab743500172a2e6d82e3c5d43/Diagrama_Rede_Polo.jpg)
+![Diagrama_Rede_Polo](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/Diagrama_Rede_Polo.jpg)

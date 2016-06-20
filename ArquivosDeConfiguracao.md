@@ -9,7 +9,7 @@ Este diretório contêm os principais arquivos de configuração do LiveCD, os a
 As imagens do diretório 'images' permitem uma leve personalização visual do sistema.
 
 
-*** Descrição dos arquivos ***
+### Descrição dos arquivos
 
   * images/bootloader_splash.png - Imagem exibida como fundo do menu de inicialização (deve ser uma imagem com poucos efeitos e com poucos kilobytes, para que o menu não fique lento).
 

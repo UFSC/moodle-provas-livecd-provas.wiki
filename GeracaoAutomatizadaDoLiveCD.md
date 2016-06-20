@@ -1,14 +1,14 @@
 Geração Automatizada da ISO do LiveCD de Provas
 ===============================================
 
-Esta página tem como objetivo descrever o funcionamento do sistema de geração automatizada da ISO do LiveCD de provas, este sistema está disponível no repositório: [Moodle Provas/livecd-provas](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/tree/master).
+Esta página tem como objetivo descrever o funcionamento do sistema de geração automatizada da ISO do LiveCD de provas, este sistema está disponível no repositório: [Moodle Provas/livecd-provas](https://github.com/UFSC/moodle-provas-livecd-provas/tree/master).
 
 Requisitos
 ----------
 
 Para a utilização deste sistema, é necessário atender aos seguintes requisitos:
 
-* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo [config/livecd_provas.conf](https://gitlab.setic.ufsc.br/moodle-provas/livecd-provas/blob/master/config/livecd_provas.conf)
+* O sistema operacional onde ele será executado deve ser o Ubuntu, uma das versões listadas na variável _distro_ubuntu_versions_ do arquivo [config/livecd_provas.conf](https://github.com/UFSC/moodle-provas-livecd-provas/blob/master/config/livecd_provas.conf)
 * O utilitário _sudo_ deve estar instalado e seu usuário deve estar autorizado a utilizá-lo.
 * O utilitário _make_ deve estar instalado.
 
@@ -36,7 +36,7 @@ Após fazer uma cópia do repositório localmente, basta entrar no diretório da
 
 
 
-![livecd_provas1](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/f117c165e9/livecd_provas1.png)
+![livecd_provas1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/GeracaoAutomatizadaDoLiveCD/livecd_provas1.png)
 
 
 
@@ -44,7 +44,7 @@ Quando as dependências estiverem instaladas, o Menu Principal será exibido, el
 
 
 
-![livecd_provas2](https://gitlab.setic.ufsc.br/uploads/moodle-provas/livecd-provas/5f91abfc1d/livecd_provas2.png)
+![livecd_provas2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/GeracaoAutomatizadaDoLiveCD/livecd_provas2.png)
 
 
 

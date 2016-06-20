@@ -36,7 +36,7 @@ Após fazer uma cópia do repositório localmente, basta entrar no diretório da
 
 
 
-![livecd_provas1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/GeracaoAutomatizadaDoLiveCD/livecd_provas1.png)
+![livecd_provas1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/livecd_provas1.png)
 
 
 
@@ -44,7 +44,7 @@ Quando as dependências estiverem instaladas, o Menu Principal será exibido, el
 
 
 
-![livecd_provas2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/GeracaoAutomatizadaDoLiveCD/livecd_provas2.png)
+![livecd_provas2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/livecd_provas2.png)
 
 
 

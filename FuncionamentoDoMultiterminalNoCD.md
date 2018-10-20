@@ -8,7 +8,7 @@ A opção *[Multiterminal 2]* foi adicionada a partir do Provas 2.0, pois às ve
 Optou-se por alterar o comportamento do assistente de configuração do multiterminal para contornar esse problema, agora cada terminal deve ser configurado completamente (alocar teclado e mouse) e só então o segundo processo do Xorg é iniciado no segundo terminal (ou seja, o segundo monitor não exibe imagens até que o primeiro terminal tenha o teclado e mouse selecionados), assim o problema citado anteriormente não ocorreu mais nos computadores testados, independente de qual placa de vídeo era iniciada primeiro, mas a opção "Multiterminal 2" do menu de inicialização foi mantida, pois o CD não foi testado em muitos multiterminais de modelos diferentes, e não se tem certeza que a opção *Multiterminal 1* funcionará para todos eles (OBS: Em alguns computadores a placa de vídeo primária pode ser definida na BIOS de algumas placas mãe, isso também influencia a ordem de inicialização das placas de vídeo).
 
 
-![menu_boot1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/menu_boot1.png)
+![menu_boot1](./img/menu_boot1.png)
 
 
 Comportamento do Multiterminal
@@ -20,21 +20,21 @@ O comportamento esperado quando a opção *[multiterminal 1]* é selecionada em 
 
 2\. A tela de configuração do teclado aparecerá no **primeiro monitor** (o segundo monitor permanecerá desligado), o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
-![seat1_keyboard1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/seat1_keyboard1.png)
+![seat1_keyboard1](./img/seat1_keyboard1.png)
 
 3\. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
-![seat1_mouse1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/seat1_mouse1.png)
+![seat1_mouse1](./img/seat1_mouse1.png)
 
 4\. Então a área de trabalho do **primeiro monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 
 5\. Agora o **segundo monitor** ligará e mostrará a tela de configuração do teclado, o usuário deverá pressionar a **tecla F1** do teclado que estiver na frente deste monitor;
 
-![seat2_keyboard1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/seat2_keyboard1.png)
+![seat2_keyboard1](./img/seat2_keyboard1.png)
 
 6\. Depois a tela de configuração do mouse aparecerá no mesmo monitor, o usuário deverá pressionar e soltar o **botão esquerdo do mouse** que estiver na frente deste monitor;
 
-![seat2_mouse1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/seat2_mouse1.png)
+![seat2_mouse1](./img/seat2_mouse1.png)
 
 7\. Agora a área de trabalho do **segundo monitor** carregará e o navegador será iniciado (se a internet estiver funcionando);
 

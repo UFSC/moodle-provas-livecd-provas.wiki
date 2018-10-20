@@ -10,12 +10,12 @@ Na tela abaixo são exibidas as opções padrão do LiveCD (março de 2015). Alg
 
 Tela principal:
 
-![menu_boot1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/menu_boot1.png)
+![menu_boot1](./img/menu_boot1.png)
 
 
 [+] Opções de diagnóstico:
 
-![menu_boot_diagnostic](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/menu_boot_diagnostic.png)
+![menu_boot_diagnostic](./img/menu_boot_diagnostic.png)
 
 
 Descrição das opções padrão
@@ -26,26 +26,26 @@ Descrição das opções padrão
 
 Logo que o sistema inicia:
 
-![desktop_1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/desktop_1.png)
+![desktop_1](./img/desktop_1.png)
 
 
 Após carregar os dados de configuração do servidor remoto:
 
-![desktop_2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/desktop_2.png)
+![desktop_2](./img/desktop_2.png)
 
 
 ### Navegador carregado
 
 O navegador *Mozilla Firefox* é carregado automaticamente quando a área de trabalho do usuário carrega, caso a internet esteja funcionando.
 
-![desktop_3](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/desktop_3.png)
+![desktop_3](./img/desktop_3.png)
 
 
 ### Problema com a internet
 
 Caso a internet não esteja funcionando, será exibida a mensagem abaixo. Isto também se aplica aos locais onde só está disponível conexão via rede sem fio, neste caso ela deverá ser configurada manualmente clicando com o botão esquerdo no ícone de rede (aquele em forma de *leque*) do lado do relógio do sistema.
 
-![desktop_no_network](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/desktop_no_network.png)
+![desktop_no_network](./img/desktop_no_network.png)
 
 
 Opções adicionais
@@ -57,19 +57,19 @@ A ajuda é composta por duas telas, acessíveis através da tecla *F1* e *F2*, n
 
 Tela de ajuda exibida ao pressionar a tecla F1:
 
-![menu_boot_f1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/menu_boot_f1.png)
+![menu_boot_f1](./img/menu_boot_f1.png)
 
 
 Tela de ajuda exibida ao pressionar a tecla F2:
 
-![menu_boot_f2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/menu_boot_f2.png)
+![menu_boot_f2](./img/menu_boot_f2.png)
 
 
 ### Verificando a integridade do CD
 
 No menu de inicialização existe a opção *Verificar defeitos no CD*, ela comparará o *hash MD5* dos arquivos listados no *md5sum.txt*, presente na raíz do CD, com o *hash MD5* calculado naquele momento, após todos os arquivos serem testados, será exibida uma mensagem informando se algum erro foi encontrado, similar a tela abaixo (atualmente as mensagens são exibidas em inglês e quando o LiveCD é gravado em um *pendrive*, os arquivos do *ISOLINUX* não são copiados, então é normal aparecer erros relacionados ao diretório */isolinux* nessa verificação quando ela é realizada em um *pendrive*.
 
-![check_media](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/check_media.png)
+![check_media](./img/check_media.png)
 
 
 Opções do Administrador
@@ -103,11 +103,11 @@ Os arquivos ISO gerados terão o sufixo *_admin*, por exemplo: *provas-3.1-20150
 
 ### enable_send_logs
 
-![sendlogs_1](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/sendlogs_1.png)
+![sendlogs_1](./img/sendlogs_1.png)
 
-![sendlogs_2](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/sendlogs_2.png)
+![sendlogs_2](./img/sendlogs_2.png)
 
-![sendlogs_3](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/sendlogs_3.png)
+![sendlogs_3](./img/sendlogs_3.png)
 
 ### enable_multiseat
 
@@ -124,7 +124,7 @@ Este parâmetro habilita o [memtest86+](http://www.memtest.org) no menu de inici
 
 O *memtest86+* é um pequeno utilitário para teste da memória RAM do computador, ele identifica quando a memória RAM do computador apresenta defeitos que causam o corrompimento dos dados, o que pode provocar erros aleatórios no sistema.
 
-![memtest](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/memtest.png)
+![memtest](./img/memtest.png)
 
 
 Tela de desligamento:
@@ -134,4 +134,4 @@ Tela exibida quando seleciona-se a opção de *Desligar*. Ela é exibida somente
 OBS: Computadores inicializados no modo multiterminal devem ser desligados pressionando e soltando o botão de ligar, o sistema deve desligar automaticamente.
 
 
-![shutdown](https://github.com/UFSC/moodle-provas-livecd-provas/wiki/shutdown.png)
+![shutdown](./img/shutdown.png)
